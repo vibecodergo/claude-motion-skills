@@ -1,0 +1,243 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "VOLT-9 \u2014 Katana sneaker drop",
+    "format": "9:16",
+    "fps": 30,
+    "durationSec": 15,
+    "seed": 7
+  },
+  "identity": {
+    "trickLine": "The trick is one giant word per beat, then a xerox-zine subject with stickers and graffiti cut on every beat, so the drop feels like a drum hit.",
+    "motif": "acid-yellow hit on black, xerox grit, stickers, marker graffiti",
+    "palette": {
+      "bg": "#0A0A0C",
+      "ink": "#F4F1EA",
+      "accent": "#D7FF1F",
+      "extra": [
+        "#FF2E63",
+        "#27E1FF",
+        "#FFB020"
+      ]
+    },
+    "fonts": {
+      "display": "Anton",
+      "body": "Inter",
+      "mono": "Space Mono"
+    },
+    "easing": "expoOut",
+    "texture": {
+      "grain": 0.25,
+      "halation": 0.25,
+      "vignette": 0.4,
+      "chroma": 0.5,
+      "grade": {
+        "contrast": 1.06,
+        "saturate": 1.1,
+        "brightness": 1
+      }
+    },
+    "look": "clean"
+  },
+  "music": {
+    "comment": "TEST ASSET (synthesized click loop) \u2014 replace with licensed music before delivery",
+    "src": "film/TEST-beat-120.wav",
+    "bpm": 120,
+    "offsetSec": 0,
+    "energy": "katana"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook-word-slam",
+      "beats": 4,
+      "props": {
+        "words": [
+          "KICKS",
+          "THAT",
+          "HIT",
+          "DIFFERENT"
+        ],
+        "beatsPerWord": 1
+      }
+    },
+    {
+      "id": "subject",
+      "type": "zine-subject",
+      "beats": 6,
+      "props": {
+        "tag": "VOLT 9",
+        "doodles": 2,
+        "stickers": true,
+        "look": "xerox"
+      },
+      "transitionIn": {
+        "type": "flashlight",
+        "durationFrames": 0
+      },
+      "camera": {
+        "punch": {
+          "amt": 0.06,
+          "hits": [
+            0,
+            15,
+            30,
+            45,
+            60,
+            75
+          ]
+        },
+        "handheld": {
+          "amp": 5
+        }
+      },
+      "text": [
+        {
+          "content": "NEW DROP // FRI 9AM",
+          "role": "tag",
+          "anim": "type",
+          "at": {
+            "beat": 0
+          }
+        },
+        {
+          "content": "RUN FLY REPEAT",
+          "role": "headline",
+          "anim": "wordbeat",
+          "at": {
+            "beat": 3
+          },
+          "align": "center",
+          "pos": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "impact",
+      "type": "shatter-impact",
+      "beats": 2,
+      "props": {
+        "word": "DROP",
+        "impactBeat": 0
+      },
+      "transitionIn": {
+        "type": "glitch",
+        "durationFrames": 0
+      }
+    },
+    {
+      "id": "duo",
+      "type": "zine-subject",
+      "beats": 4,
+      "props": {
+        "tag": "RAW",
+        "doodles": 3,
+        "stickers": true,
+        "look": "duotone"
+      },
+      "transitionIn": {
+        "type": "mosaic",
+        "durationFrames": 0
+      },
+      "overlays": [
+        {
+          "key": "strobe",
+          "params": {
+            "beat": 1.5,
+            "sec": 0.25
+          }
+        },
+        "dust"
+      ],
+      "text": [
+        {
+          "content": "ONLY 900 PAIRS",
+          "role": "headline",
+          "anim": "scramble",
+          "at": {
+            "beat": 1
+          },
+          "pos": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "price",
+      "type": "counter-stat",
+      "beats": 4,
+      "props": {
+        "value": 249,
+        "prefix": "$",
+        "label": "limited run. no restocks.",
+        "caption": "VOLT-9 / price",
+        "align": "left"
+      },
+      "scheme": "dark",
+      "transitionIn": {
+        "type": "flashlight",
+        "durationFrames": 0
+      }
+    },
+    {
+      "id": "aura",
+      "type": "aura-subject",
+      "beats": 4,
+      "props": {
+        "push": 0.1,
+        "glintBeat": 1,
+        "halation": 0.4
+      },
+      "transitionIn": {
+        "type": "whip",
+        "durationFrames": 0
+      },
+      "overlays": [
+        {
+          "key": "glint",
+          "params": {
+            "beats": [
+              2.5
+            ]
+          }
+        }
+      ],
+      "text": [
+        {
+          "content": "Built to be seen.",
+          "role": "headline",
+          "anim": "char:riseFade",
+          "at": {
+            "beat": 0.5
+          },
+          "pos": "bottom"
+        }
+      ]
+    },
+    {
+      "id": "date",
+      "type": "hook-word-slam",
+      "beats": 2,
+      "props": {
+        "words": [
+          "FRI",
+          "9AM"
+        ],
+        "beatsPerWord": 1
+      },
+      "transitionIn": {
+        "type": "white",
+        "durationFrames": 0
+      }
+    }
+  ],
+  "endCard": {
+    "brand": "VOLT-9",
+    "cta": "Get on the list",
+    "url": "volt9.example",
+    "beats": 4,
+    "transitionIn": {
+      "type": "flashlight",
+      "durationFrames": 0
+    }
+  }
+}

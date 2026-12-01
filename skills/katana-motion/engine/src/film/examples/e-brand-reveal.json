@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "meta": {"title": "HALCYON — brand mark reveal", "format": "16:9", "fps": 30, "durationSec": 10, "seed": 4},
+  "identity": {
+    "trickLine": "The trick is a shape that morphs into the logo, then liquid colour and a confetti burst on the downbeat so the mark feels earned.",
+    "motif": "vermilion on near-black, liquid blobs, bloom",
+    "palette": {"bg": "#0A0A14", "ink": "#F6F3EE", "accent": "#FF4D2E", "extra": ["#3A5BFF", "#FFC83D"]},
+    "fonts": {"display": "Archivo Black", "body": "Inter", "mono": "Space Mono"},
+    "easing": "expoOut",
+    "texture": {"grain": 0.1, "halation": 0.2, "vignette": 0.3, "chroma": 0.2},
+    "look": "clean"
+  },
+  "music": {"comment": "TEST ASSET (synthesized click loop) — replace with licensed music before delivery", "src": "film/TEST-beat-120.wav", "bpm": 120, "offsetSec": 0, "energy": "media"},
+  "scenes": [
+    {"id": "mark", "type": "morph-logo", "beats": 6, "props": {"shapes": ["circle", "star", "hex", "squircle"], "brand": "HALCYON", "tagline": "calm, in motion"}, "overlays": ["bloom:0.8"]},
+    {"id": "liquid", "type": "liquid-hero", "beats": 6, "props": {"text": "FEEL THE FLOW", "preset": "blurIn"},
+      "transitionIn": {"type": "liquidWipe", "durationFrames": 22}},
+    {"id": "finale", "type": "particles-finale", "beats": 4, "props": {"text": "HELLO WORLD", "bursts": [0.5, 2, 3]},
+      "transitionIn": {"type": "shapeMask", "durationFrames": 20}, "overlays": [{"key": "lightSweep", "params": {"beat": 1}}]}
+  ],
+  "endCard": {"brand": "HALCYON", "cta": "Meet the new mark", "url": "halcyon.example", "beats": 4, "transitionIn": {"type": "fade", "durationFrames": 10}}
+}

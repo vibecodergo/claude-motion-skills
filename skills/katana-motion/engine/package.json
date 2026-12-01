@@ -1,0 +1,40 @@
+{
+  "name": "remotion-director-template",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts",
+    "still": "remotion still src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "film": "node scripts/render-spec.mjs",
+    "film:stills": "node scripts/render-spec.mjs --stills",
+    "selfcheck": "npx esbuild src/film/selfcheck.ts --bundle --platform=node --format=cjs --outfile=out/selfcheck.cjs --log-level=warning && node out/selfcheck.cjs"
+  },
+  "dependencies": {
+    "@react-three/drei": "9.114.3",
+    "@react-three/fiber": "8.17.10",
+    "@remotion/cli": "4.0.547",
+    "@remotion/google-fonts": "4.0.547",
+    "@remotion/layout-utils": "4.0.547",
+    "@remotion/media-utils": "4.0.547",
+    "@remotion/motion-blur": "4.0.547",
+    "@remotion/noise": "4.0.547",
+    "@remotion/paths": "4.0.547",
+    "@remotion/shapes": "4.0.547",
+    "@remotion/three": "4.0.547",
+    "@remotion/transitions": "4.0.547",
+    "@remotion/zod-types": "4.0.547",
+    "@types/three": "0.169.0",
+    "flubber": "0.4.2",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.547",
+    "three": "0.169.0",
+    "zod": "3.22.3"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "typescript": "^7.0.2"
+  }
+}

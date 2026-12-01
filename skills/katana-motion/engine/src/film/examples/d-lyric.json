@@ -1,0 +1,164 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "FALL \u2014 lyric video",
+    "format": "9:16",
+    "fps": 30,
+    "durationSec": 15,
+    "seed": 9
+  },
+  "identity": {
+    "trickLine": "The trick is one lyric word per beat over a photo series that flips every two frames on the beat so that the song is felt in the eyes.",
+    "motif": "magenta duotone, hard-cut photo burst, outlined lyric caps",
+    "palette": {
+      "bg": "#12091E",
+      "ink": "#FFF3E0",
+      "accent": "#FF4FA3",
+      "extra": [
+        "#3DF0FF",
+        "#FFD23F"
+      ]
+    },
+    "fonts": {
+      "display": "Archivo Black",
+      "body": "Inter",
+      "mono": "Space Mono"
+    },
+    "easing": "expoOut",
+    "texture": {
+      "grain": 0.2,
+      "halation": 0.2,
+      "vignette": 0.35,
+      "chroma": 0.4
+    },
+    "look": "duotone"
+  },
+  "music": {
+    "comment": "TEST ASSET (synthesized click loop) \u2014 replace with licensed music before delivery",
+    "src": "film/TEST-beat-100.wav",
+    "bpm": 100,
+    "offsetSec": 0,
+    "energy": "katana"
+  },
+  "scenes": [
+    {
+      "id": "verse1",
+      "type": "lyric-wordbeat",
+      "beats": 6,
+      "props": {
+        "lines": [
+          "we were",
+          "falling",
+          "in slow motion"
+        ],
+        "beatsPerLine": 2,
+        "srcs": [
+          "film/photo-1.jpg",
+          "film/photo-2.jpg",
+          "film/photo-3.jpg"
+        ]
+      }
+    },
+    {
+      "id": "photos1",
+      "type": "photo-series",
+      "beats": 4,
+      "props": {
+        "srcs": [
+          "film/photo-1.jpg",
+          "film/photo-2.jpg",
+          "film/photo-3.jpg",
+          "film/photo-4.jpg",
+          "film/photo-5.jpg",
+          "film/photo-6.jpg"
+        ],
+        "step": 2,
+        "burst": 6
+      },
+      "transitionIn": {
+        "type": "mosaic",
+        "durationFrames": 0
+      },
+      "text": [
+        {
+          "content": "FALL",
+          "role": "headline",
+          "anim": "slam",
+          "at": {
+            "beat": 0
+          },
+          "align": "center",
+          "pos": "center"
+        }
+      ]
+    },
+    {
+      "id": "verse2",
+      "type": "lyric-wordbeat",
+      "beats": 4,
+      "props": {
+        "lines": [
+          "never",
+          "landing"
+        ],
+        "beatsPerLine": 2,
+        "srcs": [
+          "film/photo-4.jpg",
+          "film/photo-5.jpg",
+          "film/photo-6.jpg"
+        ]
+      },
+      "transitionIn": {
+        "type": "glitch",
+        "durationFrames": 0
+      }
+    },
+    {
+      "id": "photos2",
+      "type": "photo-series",
+      "beats": 4,
+      "props": {
+        "count": 6,
+        "step": 1,
+        "burst": 8
+      },
+      "look": "xerox-key",
+      "transitionIn": {
+        "type": "mosaic",
+        "durationFrames": 0
+      },
+      "overlays": [
+        "dust"
+      ]
+    },
+    {
+      "id": "verse3",
+      "type": "lyric-wordbeat",
+      "beats": 3,
+      "props": {
+        "lines": [
+          "catch me"
+        ],
+        "beatsPerLine": 3,
+        "srcs": [
+          "film/photo-2.jpg"
+        ]
+      },
+      "transitionIn": {
+        "type": "flashlight",
+        "durationFrames": 0
+      },
+      "scheme": "accent"
+    }
+  ],
+  "endCard": {
+    "brand": "FALL",
+    "cta": "Out now",
+    "url": "fall.example",
+    "beats": 4,
+    "transitionIn": {
+      "type": "white",
+      "durationFrames": 0
+    }
+  }
+}

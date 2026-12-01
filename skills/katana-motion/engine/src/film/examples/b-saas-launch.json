@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "meta": {"title": "Stackwise 3.0 — SaaS launch", "format": "16:9", "fps": 30, "durationSec": 20, "seed": 11},
+  "identity": {
+    "trickLine": "The trick is a self-drawing grid that becomes a 3D dashboard on the downbeat so that the product feels engineered.",
+    "motif": "navy product UI, mint accent, liquid and shape wipes, HUD dials",
+    "palette": {"bg": "#0A1730", "ink": "#F3F1EC", "accent": "#2EE6A6", "extra": ["#7C5CFF", "#FFB020", "#FF5C8A"]},
+    "fonts": {"display": "Inter", "body": "Inter", "mono": "Space Mono"},
+    "easing": "expoOut",
+    "texture": {"grain": 0.08, "halation": 0.15, "vignette": 0.3, "chroma": 0.3},
+    "look": "clean"
+  },
+  "music": {"comment": "TEST ASSET (synthesized click loop) — replace with licensed music before delivery", "src": "film/TEST-beat-90.wav", "bpm": 90, "offsetSec": 0, "energy": "alta"},
+  "scenes": [
+    {"id": "grid", "type": "grid-intro", "beats": 4, "props": {"text": "SHIP WITH\nCONFIDENCE", "sub": "stackwise 3.0 / release notes"}},
+    {"id": "promise", "type": "kinetic-headline", "beats": 6, "props": {"text": "Your whole stack,\n*one* heartbeat.", "label": "now in public beta", "grid": true},
+      "transitionIn": {"type": "liquidWipe", "durationFrames": 22}},
+    {"id": "cards", "type": "cards-3d", "beats": 8, "props": {"cards": [{"title": "DEPLOYS", "value": "1,284", "sub": "+22% this week"}, {"title": "UPTIME", "value": "99.99%", "sub": "30 days"}, {"title": "COST", "value": "-31%", "sub": "vs last quarter"}, {"title": "LATENCY", "value": "41 ms", "sub": "p95 global"}]},
+      "transitionIn": {"type": "shapeMask", "durationFrames": 22},
+      "text": [{"content": "LIVE DASHBOARD", "role": "tag", "anim": "fade", "at": {"beat": 0.5}}]},
+    {"id": "hud", "type": "hud-stat", "beats": 4, "props": {"value": 99, "unit": "%", "label": "UPTIME", "readouts": ["REGION EU-W", "NODES 214", "P95 41 MS", "ERR 0.01%"]},
+      "transitionIn": {"type": "slicedSlide", "durationFrames": 20}},
+    {"id": "services", "type": "counter-stat", "beats": 4, "props": {"value": 214, "label": "services synced in 3.2 seconds", "caption": "one command", "align": "left"}, "scheme": "light",
+      "transitionIn": {"type": "lightLeak", "durationFrames": 18},
+      "overlays": [{"key": "lightSweep", "params": {"beat": 1.5}}]}
+  ],
+  "endCard": {"brand": "Stackwise", "cta": "Start free", "url": "stackwise.example", "beats": 4, "transitionIn": {"type": "fade", "durationFrames": 10}}
+}
