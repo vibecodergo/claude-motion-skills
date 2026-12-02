@@ -21,9 +21,9 @@ Escenas con **GL** (`text3d-title`, `product-3d`, `cards-3d`): renderizan con th
 ## A. Tipografía cinética
 
 ### `hook-word-slam` — una palabra gigante por beat
-- Props: `words: string[] = ['STOP','SCROLLING']`, `beatsPerWord: number = 1` (0.5 válido), `bleed: boolean = false`.
+- Props: `words: string[] = ['STOP','SCROLLING']`, `beatsPerWord: number = 1` (0.5 válido), `bleed: boolean = false`, `blocks: boolean = false`.
 - Beats rec.: `words.length × beatsPerWord` (mín. 1). Energía: alta–katana. Estilos: M1.2, M7.3; `poster-slam`, `flash-cut-beat`.
-- Detalle: BigWordSlam escala 130→100 % en 4 f con inversión de colores 2 f en el impacto; colores rotan `[bg/fg] → [accent/onAccent] → [fg/bg]`. Con `bleed:false` la palabra se encaja para que ni el slam (130 %) ni el punch global (≈ 110 %) salgan del cuadro; `bleed:true` rompe márgenes a propósito.
+- Detalle: BigWordSlam escala 130→100 % en 4 f. **Por defecto (`blocks:false`)** el fondo se queda en el color de la escena, el texto alterna ink/acento y solo hay un destello de inversión de **1 frame** al cambiar de palabra (ninguno en la primera, para que el frame 0 no sea blanco). Con `blocks:true` vuelven los bloques de color a pantalla completa (`[bg/fg] → [accent/onAccent] → [fg/bg]`, inversión de 2 f): cada uno sostiene medio segundo de lima/crema y en una pieza oscura se lee como pantalla blanca parpadeante. Con `bleed:false` la palabra se encaja para que ni el slam (130 %) ni el punch global (≈ 110 %) salgan del cuadro; `bleed:true` rompe márgenes a propósito.
 - Una palabra por beat a 150 bpm = 12 f: usa palabras de ≤ 8 letras.
 ```json
 {"id":"hook","type":"hook-word-slam","beats":4,"props":{"words":["STOP","SCROLLING","HEAR","THIS"],"beatsPerWord":1},"scheme":"base"}

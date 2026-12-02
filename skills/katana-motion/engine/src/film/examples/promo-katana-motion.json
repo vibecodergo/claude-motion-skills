@@ -1,0 +1,244 @@
+{
+  "version": 1,
+  "meta": {
+    "title": "KATANA MOTION — promo",
+    "format": "16:9",
+    "fps": 30,
+    "durationSec": 18,
+    "seed": 42
+  },
+  "identity": {
+    "trickLine": "The trick is that every claim lands as a physical hit on the beat — words slam, the screen shatters, numbers fly in 3D — so the promo proves the engine by being made with it.",
+    "motif": "acid-lime hit on black, chromatic fringe on impacts, glitch and ink cuts",
+    "palette": {
+      "bg": "#07070A",
+      "ink": "#F4F1EA",
+      "accent": "#D7FF1F",
+      "extra": [
+        "#FF2E63",
+        "#27E1FF",
+        "#FF6A1F"
+      ]
+    },
+    "fonts": {
+      "display": "Anton",
+      "body": "Inter",
+      "mono": "Space Mono"
+    },
+    "easing": "expoOut",
+    "texture": {
+      "grain": 0.2,
+      "halation": 0.2,
+      "vignette": 0.35,
+      "chroma": 0.7,
+      "grade": {
+        "contrast": 1.08,
+        "saturate": 1.15,
+        "brightness": 1
+      }
+    },
+    "look": "clean",
+    "flash": "off"
+  },
+  "music": {
+    "comment": "TEST ASSET (synthesized click loop) — replace with licensed music before publishing",
+    "src": "film/TEST-beat-120.wav",
+    "bpm": 120,
+    "offsetSec": 0,
+    "energy": "katana"
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "hook-word-slam",
+      "beats": 4,
+      "props": {
+        "words": [
+          "UN",
+          "PROMPT.",
+          "UN",
+          "VIDEO."
+        ],
+        "beatsPerWord": 1
+      },
+      "overlays": [
+        "chromaticAberration:0.8"
+      ]
+    },
+    {
+      "id": "impact",
+      "type": "shatter-impact",
+      "beats": 2,
+      "props": {
+        "word": "KATANA",
+        "impactBeat": 0
+      },
+      "transitionIn": {
+        "type": "glitch",
+        "durationFrames": 0
+      }
+    },
+    {
+      "id": "title3d",
+      "type": "text3d-title",
+      "beats": 4,
+      "props": {
+        "text": "MOTION"
+      },
+      "transitionIn": {
+        "type": "flashlight",
+        "durationFrames": 0
+      },
+      "overlays": [
+        "vignette"
+      ],
+      "text": [
+        {
+          "content": "SKILLS PARA CLAUDE // REMOTION",
+          "role": "tag",
+          "anim": "type",
+          "at": {
+            "beat": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "headline",
+      "type": "kinetic-headline",
+      "beats": 4,
+      "props": {
+        "text": "Motion graphics que\n*golpean* en cada beat.",
+        "label": "cero ia slop",
+        "grid": true
+      },
+      "transitionIn": {
+        "type": "whip",
+        "durationFrames": 0
+      }
+    },
+    {
+      "id": "cards",
+      "type": "cards-3d",
+      "beats": 6,
+      "props": {
+        "cards": [
+          {
+            "title": "ESCENAS",
+            "value": "31",
+            "sub": "3D, zine, HUD, morph"
+          },
+          {
+            "title": "TRANSICIONES",
+            "value": "33",
+            "sub": "glitch, tinta, shatter"
+          },
+          {
+            "title": "LOOKS",
+            "value": "18",
+            "sub": "xerox, duotono, noir"
+          },
+          {
+            "title": "TEXTO",
+            "value": "27",
+            "sub": "scramble, slam, graffiti"
+          }
+        ]
+      },
+      "transitionIn": {
+        "type": "shatter",
+        "durationFrames": 0
+      },
+      "text": [
+        {
+          "content": "TODO SINCRONIZADO AL BEAT",
+          "role": "tag",
+          "anim": "fade",
+          "at": {
+            "beat": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "hud",
+      "type": "hud-stat",
+      "beats": 4,
+      "props": {
+        "value": 100,
+        "unit": "%",
+        "label": "ENERGÍA KATANA",
+        "readouts": [
+          "REMOTION 4.0",
+          "CLAUDE CODE",
+          "BEAT SYNC 120",
+          "5 SKILLS"
+        ]
+      },
+      "transitionIn": {
+        "type": "mosaic",
+        "durationFrames": 0
+      },
+      "overlays": [
+        "chromaticAberration:0.6"
+      ]
+    },
+    {
+      "id": "morph",
+      "type": "morph-logo",
+      "beats": 4,
+      "props": {
+        "shapes": [
+          "circle",
+          "star",
+          "hex",
+          "squircle"
+        ],
+        "brand": "KATANA MOTION",
+        "tagline": "un prompt → un video"
+      },
+      "transitionIn": {
+        "type": "inkWipe",
+        "durationFrames": 0
+      },
+      "overlays": [
+        "bloom:0.9"
+      ]
+    },
+    {
+      "id": "finale",
+      "type": "particles-finale",
+      "beats": 4,
+      "props": {
+        "text": "HAZ QUE SE MUEVA",
+        "bursts": [
+          0.5,
+          2,
+          3
+        ]
+      },
+      "transitionIn": {
+        "type": "liquidWipe",
+        "durationFrames": 0
+      },
+      "overlays": [
+        {
+          "key": "lightSweep",
+          "params": {
+            "beat": 1
+          }
+        }
+      ]
+    }
+  ],
+  "endCard": {
+    "brand": "claude-motion-skills",
+    "cta": "Pruébalo en GitHub",
+    "url": "github.com/vibecodergo/claude-motion-skills",
+    "beats": 4,
+    "transitionIn": {
+      "type": "flashlight",
+      "durationFrames": 0
+    }
+  }
+}

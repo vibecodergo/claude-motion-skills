@@ -1,6 +1,6 @@
 ---
 name: katana-motion
-description: Crea videos de motion graphics de nivel Higgsfield Katana con Remotion a partir de UN solo prompt, sin cuestionarios — escribe la línea del truco, la identidad, la rejilla de beats y un FilmSpec JSON, lo valida, renderiza stills, se autorrevisa, arregla y entrega el mp4. Úsalo cuando pidan "hazme un video", video con Remotion, motion graphics, animación, anuncio animado o spot para redes (9:16, 4:5, 1:1, 16:9), tipografía cinética, lyric video, estilo Katana (zine/xerox, flash cuts, wordbeat, speed ramp, stickers, graffiti), lanzamiento SaaS, título o producto 3D, revelado de logo, intro/outro, data viz animada, o montar clips de Higgsfield con texto, logo y end card. Orquesta subagentes (haiku lee, sonnet programa). Menú de configuración solo si escribes "menú". Cero IA slop. Complementa a director-motion y remotion-director.
+description: Crea videos de motion graphics de nivel Higgsfield Katana con Remotion a partir de UN solo prompt, sin cuestionarios — escribe la línea del truco, la identidad, la rejilla de beats y un FilmSpec JSON, lo valida, renderiza stills, se autorrevisa, arregla y entrega el mp4. Úsalo cuando pidan "hazme un video", video con Remotion, motion graphics, animación, anuncio animado o spot para redes (9:16, 4:5, 1:1, 16:9), tipografía cinética, lyric video, estilo Katana (zine/xerox, flash cuts, wordbeat, speed ramp, stickers, graffiti), lanzamiento SaaS, título o producto 3D, revelado de logo, intro/outro, data viz animada, o montar clips de Higgsfield con texto, logo y end card. Orquesta subagentes (haiku lee, sonnet programa). Menú de configuración solo si escribes "menú". Cero IA slop. Complementa a director-motion y remotion-director. Incluye paletas verificadas (todos los colores se distinguen, también para daltónicos).
 ---
 
 # KATANA MOTION
@@ -17,6 +17,7 @@ Mapa de archivos (léelos cuando toque, no todos siempre):
 | `references/oficio-motion.md` | Números de oficio (entradas, stagger, overshoot, holds, acabado) y su parámetro. |
 | `references/metodo-katana.md` | Método Katana: familias F2–F7, energía, cámara, looks, 19 checks, 3 revisiones. |
 | `references/componentes.md` | Componentes de bajo nivel y cómo registrar una escena/overlay/transición propia (trabajo del sonnet). |
+| `references/paletas.md` | **Paletas de color que se distinguen:** 18 paletas verificadas, reglas medidas (contraste, ΔE, daltonismo), cómo reparar los colores de una marca. **Léelo antes de elegir colores.** |
 | `references/qa.md` | Checklist, comandos, scripts de validación/energía/duplicados/flashes, rúbrica. |
 
 Vocabulario compartido con los skills hermanos **director-motion** (video generativo en Higgsfield) y **remotion-director**: línea del truco, sistema de identidad de 7 reglas, IDs de estilo M1.1…M10.4, energías Calma/Media/Alta/Katana, modos S/V, auditoría anti-slop.
@@ -58,7 +59,7 @@ Reglas:
 3. Cada agente recibe un prompt **autocontenido** (no ve esta conversación): rutas absolutas, qué leer, qué producir, qué NO tocar, formato de respuesta.
 4. **Paralelo** lo independiente (varios haiku a la vez; varias escenas propias con sonnet a la vez, cada uno dueño de SU archivo). Un solo mensaje con varias llamadas.
 5. Un **integrador** (después, no a la vez) toca `src/film/bootstrap.ts` y el spec; nadie más edita `bootstrap.ts`.
-6. No lances `npm install` en paralelo ni dos renders al mismo `out/` (máx. 2 renders simultáneos con `--concurrency` bajo).
+6. No lances `npm install` en paralelo ni dos renders al mismo `out/` (máx. 2 renders simultáneos). **Dentro de un render NO subas `--concurrency`**: el CLI usa 1 pestaña por defecto porque con ≥ 2 Chromium corrompe frames (ver §16.5).
 7. Piezas cortas (< 15 s, sin escenas propias): hazlo todo tú, sin subagentes — el sobrecoste de coordinación no compensa.
 8. El principal abre cada PNG con Read; o aprueba o devuelve correcciones numeradas y concretas («escena `hook`, f45: el headline sale de la safe zone → `size: 0.8`»).
 
@@ -113,7 +114,8 @@ Formato (rellena ● y la «Lectura»):
 3 · DURACIÓN   6 s · 10 s · 15 s · 30 s · otra   |  30 fps (def.) · 24 · 60
 4 · ESTILO     (36 en estilos.md)  ● recomendados: <3 claves, p. ej. zine-xerox · poster-slam · saas-launch>
 5 · ENERGÍA    Calma (0.4 cortes/s) · Media (1) · Alta (2) · Katana (3.5)
-6 · MARCA      nombre · HEX (60-30-10) · fuentes · logo (archivo) · web/CTA · idioma del copy
+               DESTELLOS  off (ninguno) · soft (acento suave, por defecto) · full (Katana clásico, blancos)
+6 · MARCA      nombre · PALETA (nombre de la biblioteca o HEX de la marca, se verifican y reparan) · fuentes · logo (archivo) · web/CTA · idioma del copy
 7 · MÚSICA     archivo licenciado/propio + BPM · sin música (silencio)
 8 · FOOTAGE    ninguno (solo gráficos) · clips de Higgsfield (modo S) · clips tuyos
 9 · SALIDA     mp4 (def.: borrador a media resolución → completa si lo pides) · stills
@@ -134,7 +136,7 @@ cp -r <skill>/engine ./katana-work && cd katana-work
 [ -d node_modules ] || npm ci          # tarda; no en paralelo con otros comandos
 mkdir -p specs tmp public/brand public/clips public/audio out/qa
 ```
-Chromium: el CLI usa `/opt/pw-browsers/chromium` si existe o `REMOTION_BROWSER_EXECUTABLE`; si no, Remotion intenta descargar el suyo (si falla tras un proxy, configura las variables HTTPS_PROXY y REMOTION_BROWSER_EXECUTABLE). GL `angle` ya está en `remotion.config.ts` y en el CLI.
+Chromium: el CLI usa `/opt/pw-browsers/chromium` si existe o `REMOTION_BROWSER_EXECUTABLE`; si no, Remotion intenta descargar el suyo (si falla tras un proxy, configura HTTPS_PROXY y REMOTION_BROWSER_EXECUTABLE). GL `angle` ya está en `remotion.config.ts` y en el CLI.
 
 **Paso 1 — Leer el prompt (4–6 líneas)**: idea central, arco (hook → desarrollo → payoff → CTA), qué material real hay (logo, producto, clips, copy, cifras, música), idioma del copy, plataforma. Declara los **supuestos** en una línea. Si el usuario adjuntó archivos, cópialos a `public/…` (y haiku los mide con `ffprobe`).
 
@@ -144,7 +146,9 @@ Chromium: el CLI usa `/opt/pw-browsers/chromium` si existe o `REMOTION_BROWSER_E
 
 **Paso 4 — Escribir `specs/<slug>.json`.** Reglas de oro:
 - `beats` **explícito en todas las escenas** (múltiplos de 0.5) y la suma + `endCard.beats` = presupuesto del Paso 2. `meta.durationSec` solo como control cruzado.
-- `identity.trickLine` en inglés con el formato; `palette` con contraste ink/bg ≥ 3 (ver `contrastRatio`); `texture.grain` **explícito** (el default es 0.1, no 0).
+- **Paleta: que todos los colores se distingan (se mide, el motor rechaza lo que no).** Nunca inventes HEX a ojo. Orden de preferencia: (1) `"palette": "<nombre>"` de la biblioteca (`node scripts/palette-tool.mjs list`, `references/paletas.md`); (2) si el usuario da colores de marca: `node scripts/palette-tool.mjs derive <acento> <otros…>` — conserva la marca y solo repara lo mínimo (contraste con el fondo, tonos casi iguales, daltonismo) y **dile al usuario qué cambió**; (3) paleta propia → `palette-tool.mjs check <bg> <ink> <accent> [extras]` antes de usarla. Reglas: ink/bg ≥ 4.5:1, accent y extras sobre bg ≥ 3:1, accent/extras entre sí ΔE ≥ 25 (también para daltónicos), máx. 1 acento + 3 extras. **Amarillo, lima o pastel sobre blanco/crema es invisible** (contraste ~1.2): sobre fondo claro usa acentos oscuros/saturados. Un spec con una paleta fuera de esas reglas **no renderiza** (`--props-only` falla y propone la paleta verificada más cercana).
+- **`identity.flash` SIEMPRE explícito (`off`/`soft`/`full`).** Elígelo así: `off` si el usuario menciona destellos, parpadeo, «me marea», fotosensibilidad, o la pieza es corporativa/elegante/calma/SaaS/lujo; `soft` por defecto en todo lo demás; `full` **solo** si el usuario pide expresamente destellos/estilo Katana agresivo. Con `off`/`soft` **no uses** transiciones `flashlight`, `white`, `flashBurn`, `flashAccent`, `flashBurnSoft` ni `hook-word-slam` con `blocks:true` (el motor las suaviza, pero no dependas de ello), ni el overlay `strobe`, ni fondos de escena a pantalla completa en blanco/crema/lima en una pieza oscura. Los destellos blancos son la queja nº 1 de este estilo: ante la duda, `off`.
+- `identity.trickLine` en inglés con el formato; `palette` verificada (ver la regla de paleta de abajo y `references/paletas.md`); `texture.grain` **explícito** (el default es 0.1, no 0).
 - `transitionIn.durationFrames`: `0`/omitido = duración por defecto del tipo (todos la tienen); da un número (≥ 4) solo para otro ritmo. Los tipos de `@remotion/transitions` traen 8–16 f; los de Katana 4–15; los premium 18–22.
 - Un texto = un trabajo: `headline` ≤ 60 caracteres (ideal ≤ 28), `sub` una línea, `tag` mono corto, `cta` verbo + beneficio. `at.beat` en beats, no en segundos.
 - Mezcla de familias de animación de texto con criterio (§10); no pongas `fade` en todo.
@@ -172,12 +176,12 @@ Frames obligatorios en `qa.md §2` (frame 0 de cada escena, un frame antes/despu
 ```bash
 node scripts/render-spec.mjs specs/<slug>.json out/<slug>_half.mp4 --scale=0.5   # borrador final a media resolución
 ```
-Renders largos (> 2 min): ejecútalos en segundo plano (`run_in_background`) o con `timeout` de 600000 ms y espera; no los dejes colgados. Luego `qa.md §3`: `ffprobe` (frames exactos), duplicados, flashes ≤ 2 f, energía. Contact sheet de **todo** el mp4 y `pre_delivery` de las tres revisiones. Si algo falla: Paso 8.
+Renders largos (> 2 min): ejecútalos en segundo plano (`run_in_background`) o con `timeout` de 600000 ms y espera; no los dejes colgados. **Luego, SIEMPRE, las DOS puertas:** (a) `python3 scripts/check-flicker.py out/<slug>_half.mp4 --mode=<el identity.flash del spec>` — mide destellos blancos, bloques blancos, primer frame brillante y frames negros; **si falla NO se entrega** (arreglo en este orden: `identity.flash`→`off`, sin `blocks`, transiciones sin flash, escenas con movimiento, bajar un nivel de energía; re-render y repetir); (b) **`python3 scripts/verify-render.py specs/<slug>.json out/<slug>_half.mp4 --scale=0.5 --n=24`** (compara frames del mp4 con stills limpios; un mp4 puede estar roto aunque la hoja de contacto se vea perfecta — `qa.md §3.2`). Después `qa.md §3`: `ffprobe` (frames exactos), flashes ≤ 2 f y sobre el beat, energía. Contact sheet de **todo** el mp4 y `pre_delivery` de las tres revisiones. Si algo falla: Paso 8.
 
 **Paso 10 — Entregar** (§17) y cerrar con la pregunta final **exacta**:
 > **¿Ajusto algo (estilo, ritmo, textos, duración) o lo renderizo en resolución completa?**
 
-Resolución completa = `node scripts/render-spec.mjs specs/<slug>.json out/<slug>_full.mp4` (escala 1). Si el usuario ya pidió resolución completa/1080p/4K en el prompt, renderiza directamente completa y cierra con «¿Ajusto algo (estilo, ritmo, textos, duración)?».
+Resolución completa = `node scripts/render-spec.mjs specs/<slug>.json out/<slug>_full.mp4` (escala 1; con 1 pestaña tardó ~8 min para 18 s a 1080p en una máquina de 4 núcleos; las escenas 3D son las más lentas: lánzalo en segundo plano) y verifícalo con `verify-render.py ... --scale=0.5 --n=40`. Si el usuario ya pidió resolución completa/1080p/4K en el prompt, renderiza directamente completa y cierra con «¿Ajusto algo (estilo, ritmo, textos, duración)?».
 
 ---
 
@@ -226,6 +230,10 @@ Prueba final: **si quito el logo, ¿se reconoce la pieza?** Si no, refuerza moti
 | `katana` | 3.5 | 1.1 | 1.4 | 2 | 0.6 | 2.10 |
 
 **Re-encuadre por energía (`reframe`).** Los sub-cortes de energía no solo disparan flash/shake/punch: la escena se **re-encuadra** en ellos (saltos de zoom/pan y escaleras de zoom en escenas de imagen, `full`; micro-zoom en texto/UI, `mild`; nada en `photo-series`, `off`). Se controla por escena con `reframe`. Si un titular o UI se descentra con el zoom, pon `reframe:"off"`.
+
+**`identity.flash` (`off`/`soft`/`full`, por defecto `soft`).** Es el interruptor global de los destellos a pantalla completa: `off` los elimina todos (energía, transiciones tipo flash, inversión del gancho); `soft` solo deja pulsos de acento al 30 %, nunca blancos; `full` es el Katana clásico. **Si el usuario dice «destellos blancos», «parpadea» o «me marea», pon `flash:"off"` antes de tocar nada más.** Solo bajar la energía no basta: las transiciones y el gancho también destellaban.
+
+**Destellos y sacudidas: sobre el beat y con aire (anti-parpadeo).** El motor ajusta los destellos, sacudidas y punches del plan al **frame de beat más cercano** y exige **≥ 2 beats entre destellos** y **≥ 1 beat entre sacudidas/punches**: sin esto ~70 % caían a media corchea, a 23–34 frames irregulares, y se leía como parpadeo al azar que no pulsa con la música. En `flash:"full"` los destellos llegan al **70 % (blanco) / 80 % (acento)**, nunca a 100 %: un frame blanco puro sobre una escena oscura cambia la luminosidad en ~0.9 de golpe. En `hook-word-slam` el fondo se queda en el color de la escena y solo cambia el color del texto (+ un destello de 1 frame al cambiar de palabra); los bloques de color a pantalla completa de medio segundo (lima/crema sostenidos) eran pantallas blancas parpadeantes: solo con `blocks:true`. Escenas sin movimiento propio (`hud-stat` con `value:0`, anillo vacío) dejan ~1 s de pantalla casi negra entre destellos: usa `value` > 0 para que el anillo se llene y el contador corra.
 
 **Regla 0.6×.** Flashes, shakes, punches y glitches los **genera el motor** según el nivel y el BPM (siempre cumplen). Lo que depende de ti son los **cortes** (escenas + cortes internos: palabra por beat, `cutEveryBeats`, ráfagas de `photo-series`). Mide con `qa.md §3.4`. El nivel declarado debe ser **honesto**: si tu pieza tiene 0.3 cortes/s es `calma` (0.4), no `alta`. Para subir cortes: escenas de 1–2 beats, `cutEveryBeats: 0.5–1`, `beatsPerWord: 0.5–1`, más BPM. Katana a 120 bpm exige cortes de medio beat en parte del tiempo (1 corte/beat da 2.0 < 2.1).
 
@@ -408,7 +416,7 @@ Familias Katana → ruta (`metodo-katana.md §2`): F2/F4 = sujeto + overlays (`z
 - Rúbrica **≥ 8/10** (10 criterios, `qa.md §5`).
 - **Tres revisiones de movimiento** con evidencia propia: (1) ritmo temporal y escalonado, (2) continuidad espacial y cámara, (3) detalle con propósito y energía (`qa.md §6`) — dos snapshots: `pre_render` y `pre_delivery`.
 - **Check de frames duplicados** (runs idénticos ilegítimos + detector de duplicación vertical, `qa.md §3.2`).
-- **Flashes ≤ 2 frames** (`qa.md §3.3`).
+- **Flashes ≤ 2 frames** (`qa.md §3.3`) y **puerta anti-parpadeo `check-flicker.py` en PASS** (`qa.md §3.8`): destellos blancos, bloques blancos, primer frame brillante, frames negros. Un mp4 que no la pasa no se entrega, aunque la hoja de contacto se vea bien.
 - **Texto en la safe zone** y sin recortes (`qa.md §3.6`, `§4`).
 - Energía ≥ 0.6× (`§3.4`); cortes en beat (`§3.5`).
 
@@ -420,7 +428,7 @@ Familias Katana → ruta (`metodo-katana.md §2`): F2/F4 = sujeto + overlays (`z
 2. **Clamp siempre.** `interpolate` extrapola por defecto: usa `anim()` de `lib/motion.ts` o `extrapolateLeft/Right: 'clamp'`.
 3. **Nada de `useFrame()` en three.js**; todo desde `useCurrentFrame()`. `ThreeCanvas` de `@remotion/three`, luces explícitas, geometría low-poly.
 4. **GL:** las escenas 3D necesitan el renderer `angle` (ya en `remotion.config.ts` y en `scripts/render-spec.mjs`); si falla, probar `swangle`/`egl`. Sin GL fallan **en silencio** (negro). Son lentas: borradores a `--scale=0.5`.
-5. **Filtros de pantalla completa y concurrencia (bug conocido):** un filtro SVG/`backdrop-filter` que envuelve todo el `TransitionSeries` produjo en renders concurrentes headless **frames con la mitad superior duplicada verticalmente**. Por eso la halación del motor son gradientes `screen` y no un filtro de imagen, y el shake/punch va **antes** del grade (un filtro bajo una transformación en movimiento se tesela mal en Chrome). En escenas propias: ids de filtro únicos (`useFilterId`), filtros acotados al contenido de la escena, nunca alrededor de la composición. Overlays `wrap` (`chromaticAberration` renderiza 3×, `rgbsplit`, `bloom`): úsalos en pocas escenas. Si sospechas: detector de `qa.md §3.2` y re-render con `--concurrency=1`.
+5. **Render en paralelo = frames corruptos (bug verificado):** con `--concurrency` ≥ 2, Chromium renderiza los frames con filtros grandes (bloom/glow, filtros SVG, `backdrop-filter`, WebGL/3D) **troceados y repetidos** (mitades duplicadas, cuadrículas 2×1 o 3×3), de forma no determinista y en ~15 % de los frames de una pieza con bloom/3D. Con `--concurrency=1` el render sale limpio y es reproducible bit a bit (medido: 41–49 de 71 frames corruptos con concurrencia por defecto o 2, 0 con 1; `--gl=swangle` no lo arregla). **Los stills no lo muestran** (se renderizan de uno en uno): una hoja de contacto puede verse perfecta con el mp4 roto. Por eso `scripts/render-spec.mjs` usa 1 pestaña por defecto y avisa si subes `--concurrency`, y **todo mp4 se verifica con `scripts/verify-render.py`** antes de entregarlo. Medidas que siguen valiendo: halación como gradientes `screen` (no filtro de imagen), shake/punch antes del grade, ids de filtro únicos (`useFilterId`), filtros acotados a la escena, overlays `wrap` (`chromaticAberration` 3×, `rgbsplit`, `bloom`) solo en pocas escenas.
 6. **Fuentes:** embebidas (`Anton`, `Inter`, `Space Mono`, `Playfair Display`, `Archivo Black`) o cualquier familia de Google Fonts (se carga al vuelo con `delayRender`; **necesita red**: sin red usa solo las embebidas). Un nombre desconocido avisa y cae a fallback — mira el aviso.
 7. **Assets** por `staticFile` desde `public/` (rutas relativas en el spec); nada de URLs remotas en el render final (descarga a `public/`). Un `src` inexistente rompe el render: comprueba que el archivo está.
 8. **Aritmética de beats:** `beatFrame(n)` redondea desde el origen; nunca sumes duraciones redondeadas. Escenas y transiciones: total = Σ beats; las transiciones se solapan, no alargan; una transición ≤ 60 % de la escena vecina más corta.

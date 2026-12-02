@@ -104,23 +104,11 @@ PY
 ```
 Cada run debe corresponder a un hold diseñado (end card, `holdBeats`, tipografía quieta). Un run de ≥ 3 frames en pleno movimiento = FIX.
 
-**(b) Duplicación vertical por concurrencia** (bug conocido, ver `SKILL.md §16`): un filtro de pantalla completa que envuelve el `TransitionSeries` produce, en renders concurrentes, frames con la mitad superior repetida. Detector heurístico (correlación mitad superior vs inferior; en un frame natural es baja):
+**(b) Frames corruptos por render en paralelo (troceados / duplicados) — verificación OBLIGATORIA del mp4.** Con `--concurrency` ≥ 2 Chromium puede renderizar frames con filtros grandes (bloom, glow, SVG, 3D) como imágenes **repetidas en cuadrícula** (2×1, 3×3, mitades duplicadas), de forma no determinista (~15 % de los frames en una pieza con bloom). Los **stills no se corrompen** (un frame cada vez), así que una hoja de contacto (`--stills`) puede verse perfecta con el mp4 roto. Los detectores por simetría (mitad superior == inferior, izquierda == derecha) **no son fiables**: los patrones 3×3 o desplazados los esquivan. La verificación fiable compara el mp4 con stills del mismo frame:
 ```bash
-mkdir -p tmp/seq && ffmpeg -v error -y -i out/film.mp4 -vf "fps=10,scale=270:-2" tmp/seq/%04d.png
-python3 - <<'PY'
-import glob, numpy as np
-from PIL import Image
-bad=[]
-for p in sorted(glob.glob('tmp/seq/*.png')):
-    a=np.asarray(Image.open(p).convert('L'),dtype=float); h=a.shape[0]//2
-    t,b=a[:h],a[h:2*h]
-    if t.std()>8 and b.std()>8:
-        c=np.corrcoef(t.ravel(),b.ravel())[0,1]
-        if c>0.97: bad.append((p[-8:-4],round(c,3)))
-print("suspect vertically duplicated frames:",bad or "none")
-PY
+python3 scripts/verify-render.py specs/<slug>.json out/<slug>_half.mp4 --scale=0.5 --n=24    # 0 = limpio, 1 = frames corruptos
 ```
-Si hay sospechosos: re-renderizar **ese tramo** con `--concurrency=1` (`--frames=A-B`) y comparar. Si desaparece, el culpable es un filtro/`backdrop-filter` de pantalla completa en una escena propia o un overlay de tipo `wrap`: quitarlo o aislarlo dentro de la escena (nunca alrededor del `TransitionSeries`).
+Renderiza N stills limpios del mismo spec y los compara con esos frames del mp4 (tolera ±1 frame de desfase en los destellos). Un frame sano da diff ≈ 0.003; un frame corrupto > 0.05. Con una tasa de corrupción *p* falla en detectarla con probabilidad (1−*p*)^N: usa `--n=40` o más en el render final. **Si marca frames:** re-renderiza con el valor por defecto (`--concurrency=1`; el CLI ya lo usa) y verifica otra vez; no hace falta cambiar el spec. Para aislar un tramo: `--frames=A-B`.
 
 ### 3.3 Flashes ≤ 2 frames
 
@@ -195,6 +183,30 @@ Safe zone en px (de `SAFE_FRACTIONS`): 9:16 → x 59…961, y 269…1440 (902×1
 ### 3.7 Banderas de QA de `--stills`
 
 `render-spec --stills` imprime `QA: N frames checked, M flagged` y líneas como `frame 150: NEAR-EMPTY (content 14%)`. Banderas: `WASHED-OUT` (luma media > 0.85), `NEAR-EMPTY` (< 15 % de contenido), `LOW-CONTRAST` (texto). Los frames dentro de ventanas de flash están exentos. Es una **heurística**: cada bandera es un frame que hay que MIRAR en el PNG, no un fallo automático (un hold casi vacío puede ser intencional).
+
+### 3.8 Puerta anti-parpadeo (destellos blancos) — OBLIGATORIA
+
+Las hojas de contacto y los stills **no** enseñan el parpadeo: es un fenómeno temporal. Se mide sobre el mp4, frame a frame:
+```bash
+python3 scripts/check-flicker.py out/<slug>_half.mp4 --mode=off|soft|full     # el mismo valor que identity.flash del spec
+```
+Mide: frames «blancos» (luma media > 0.80), el bloque blanco más largo, saltos de brillo > 0.25 (destellos), el peor segundo (≤ 3 destellos), el brillo del primer frame (≤ 0.5: es la miniatura) y los frames casi negros (≤ 30 %: el parpadeo es negro↔claro, no solo claro).
+
+| `--mode` | frames blancos | racha máx. | destellos totales |
+|---|---|---|---|
+| `off` | 0 | 0 | 0 |
+| `soft` | ≤ 3 | ≤ 1 | ≤ 6 |
+| `full` | ≤ 12 | ≤ 2 | ≤ 24 |
+
+Nota: un corte legítimo entre una escena muy clara y otra oscura también cuenta como salto. Si una pieza es de alto contraste a propósito, decláralo con `identity.flash:"full"`; si no, arregla.
+
+**Caso real que originó esta puerta (promo de 18 s, energía `katana`):** el usuario vio «destellos blancos» incluso después de un primer arreglo. Causas encontradas, todas distintas y todas necesarias de cubrir: (1) destellos de energía en una rejilla de media corchea: 70 % fuera del beat, a 23–34 f irregulares, a brillo 100 %; (2) `hook-word-slam` con fondos de color a pantalla completa: **medio segundo de crema/lima** en cada palabra + inversión del frame 0 (miniatura blanca); (3) transiciones `flashlight`/`flashBurn`/`white` que llevan la escena a blanco; (4) una escena `hud-stat` con `value:0` que dejaba ~1 s de pantalla negra entre destellos. Bajar al 70 % el brillo de los destellos **no** bastaba: el arreglo es `identity.flash:"off"`. El promo «corregido» que se entregó entonces **fallaba esta puerta** (16 destellos con `soft`, límite 6) — nunca se mide a ojo, se mide.
+
+### 3.9 Paleta distinguible — puerta de validación
+
+La paleta se audita en **`--props-only`** (y en cada render): contraste ink/bg, accent y extras sobre bg, ΔE entre accent y extras, y simulación de protanopia/deuteranopia/tritanopia (`references/paletas.md §2`). Un error **bloquea** el render y propone la paleta verificada más cercana; un aviso se corrige igualmente. Para comprobar una paleta suelta: `node scripts/palette-tool.mjs check <bg> <ink> <accent> [extras…]` (exit 1 = falla). Si el usuario aporta colores de marca: `palette-tool.mjs derive …` y se le informa de los cambios.
+
+**Caso real:** al introducir esta auditoría, **14 de las 41 paletas de la propia documentación** (lima y amarillo sobre crema con contraste 1.1–1.6, azul marino sobre casi negro con 1.6) y **el color por defecto del motor** (lima `#C6FF00` sobre crema `#F4F1EA`) eran indistinguibles. Se repararon con `derive` y el `selfcheck` audita ahora las 18 paletas de la biblioteca en cada ejecución.
 
 ## 4. Revisión visual de los stills (el agente principal MIRA las imágenes)
 

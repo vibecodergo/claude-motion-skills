@@ -278,6 +278,8 @@ Método 60-30-10 en HEX, máximo 5 colores, el acento solo en el héroe. Base te
 
 Si la marca tiene colores: la marca define 60/30, tú eliges solo el 10 o el tratamiento (duotono, umbral, grano).
 
+> **Las paletas de esta tabla son inspiración, no valores listos.** Antes de usarlas en un prompt o en un spec, comprueba que se distinguen: texto/fondo ≥ 4.5:1, acento y extras sobre el fondo ≥ 3:1, y acento/extras entre sí claramente distintos (también para daltónicos: no dependas solo de rojo vs verde). Amarillo, lima o pastel sobre blanco/crema es invisible. Para una paleta ya verificada o para reparar los colores de una marca usa `palette-tool.mjs` de la skill `katana-motion` (`list`, `check`, `derive`).
+
 ---
 
 ## 10. TIPOGRAFÍA

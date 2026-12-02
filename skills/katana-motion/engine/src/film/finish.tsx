@@ -96,12 +96,17 @@ export const Chroma: React.FC<{events: EnergyEvents; children: React.ReactNode}>
 export const FinishTop: React.FC<{events: EnergyEvents}> = ({events}) => {
   const {spec, palette} = useFilm();
   const tex = spec.identity.texture;
-  const white = events.flashes.filter((f) => f.kind === 'white').map((f) => f.frame);
-  const accent = events.flashes.filter((f) => f.kind === 'accent').map((f) => f.frame);
+  const mode = spec.identity.flash;
+  if (mode === 'off') return null;
+  // soft: every energy flash is an accent-tinted 30% pulse (never white); full: alternating white 70% / accent 80%
+  const white = mode === 'full' ? events.flashes.filter((f) => f.kind === 'white').map((f) => f.frame) : [];
+  const accent = (mode === 'full' ? events.flashes.filter((f) => f.kind === 'accent') : events.flashes).map((f) => f.frame);
+  const accentPeak = mode === 'full' ? 0.8 : 0.3;
   return (
     <>
-      <FlashCut frames={white} duration={2} color="#ffffff" />
-      <FlashCut frames={accent} duration={2} color={palette.accent} />
+      {/* peak < 1: a full-strength white frame on a dark scene swings luma by ~0.9 in one frame (reads as a screen blink) */}
+      <FlashCut frames={white} duration={2} color="#ffffff" peak={0.7} />
+      <FlashCut frames={accent} duration={2} color={palette.accent} peak={accentPeak} />
       {void tex}
     </>
   );

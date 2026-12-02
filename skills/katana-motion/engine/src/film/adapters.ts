@@ -51,6 +51,8 @@ export type TransitionOpts = {
   index: number;
   props: Record<string, any>;
   ease: EaseFn;
+  /** identity.flash — factories of flash-like transitions must not produce white hits unless 'full' */
+  flash?: 'off' | 'soft' | 'full';
 };
 export type TransitionFactory = (o: TransitionOpts) => TransitionPresentation<any>;
 

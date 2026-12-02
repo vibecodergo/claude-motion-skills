@@ -35,6 +35,7 @@ export const prepareFilm = (input: FilmSpecInput | FilmSpec): PreparedFilm => {
   // guard: never stack an energy flash on a flash-type transition (that would hold a washed-out frame for >2 frames)
   const flashyCuts = timeline.scenes.filter((s) => FLASHY.has(s.transition.type)).map((s) => s.nominalStart);
   timeline.energy.flashes = timeline.energy.flashes.filter((fl) => flashyCuts.every((c) => Math.abs(fl.frame - c) > 5));
+  if (v.spec.identity.flash === 'off') timeline.energy.flashes = []; // identity.flash:'off' → no energy flashes at all
   timeline.warnings.forEach((w) => warnOnce(w));
   const out = {spec: v.spec, timeline, warnings: [...v.warnings, ...timeline.warnings]};
   if (typeof input === 'object' && input) cache.set(input, out);
@@ -243,7 +244,7 @@ const Scenes: React.FC = () => {
         els.push(
           <TransitionSeries.Transition
             key={`t${i}`}
-            presentation={tr.factory({palette: F.palette, durationFrames: t.transition.durationFrames, index: i, props: {width: F.width, height: F.height, ...(t.transition.props ?? {})}, ease: F.ease})}
+            presentation={tr.factory({palette: F.palette, durationFrames: t.transition.durationFrames, index: i, props: {width: F.width, height: F.height, ...(t.transition.props ?? {})}, ease: F.ease, flash: F.spec.identity.flash})}
             timing={linearTiming({durationInFrames: t.transition.durationFrames, easing: tr.linear ? undefined : F.ease})}
           />,
         );

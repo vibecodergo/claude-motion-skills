@@ -2,14 +2,14 @@
 /**
  * render-spec.mjs — JSON FilmSpec → validated → rendered film (or stills / contact sheet).
  *
- *   node scripts/render-spec.mjs <spec.json> [out.mp4] [--scale=0.5] [--concurrency=N] [--stills[=0,2.5s,90]]
+ *   node scripts/render-spec.mjs <spec.json> [out.mp4] [--scale=0.5] [--concurrency=N] [--frames=A-B] [--gl=angle|swangle|swiftshader|egl] [--stills[=0,2.5s,90]]
  *
  *   <spec.json>   a FilmSpec (or {"spec": FilmSpec})
  *   out.mp4       default out/film/<spec-name>.mp4
  *   --scale       render scale (0.5 = half size, faster)
  *   --stills      no value: 12 evenly spaced frames → out/film/sheet-<name>.png (contact sheet).
  *                 with a list: frames ("90") or seconds ("2.5s") → out/film/<name>-<frame>.png (+ the sheet)
- *   --concurrency tabs (default: Remotion default)
+ *   --concurrency tabs (default: 1 — values > 1 can corrupt frames with big filters/3D, see note below)
  *   --props-only  validate + print the timeline, do not render
  * Browser: env REMOTION_BROWSER_EXECUTABLE, else /opt/pw-browsers/chromium if present, else Remotion's own.
  * Prints validation errors (exit 1) and warnings, the scene/beat table, and [film] warnings from the browser while rendering.
@@ -54,7 +54,13 @@ const {bundle} = req('@remotion/bundler');
 const {renderMedia, renderStill, selectComposition} = req('@remotion/renderer');
 const browserExecutable = process.env.REMOTION_BROWSER_EXECUTABLE || (fs.existsSync('/opt/pw-browsers/chromium') ? '/opt/pw-browsers/chromium' : undefined);
 const scale = Number(val('scale', 1));
-const concurrency = val('concurrency') ? Number(val('concurrency')) : undefined;
+// IMPORTANT: default is ONE browser tab. With concurrency >= 2 Chromium renders frames carrying large filters (bloom/glow, SVG filters,
+// WebGL) as tiled/duplicated images (verified: 41-49 of 71 frames corrupted at concurrency 2+, 0 at concurrency 1, and concurrency 1 is
+// bit-for-bit reproducible). Stills (renderStill) are single-frame and unaffected, so a contact sheet can look fine while the mp4 is broken.
+const concurrency = val('concurrency') ? Number(val('concurrency')) : 1;
+if (concurrency > 1) console.warn(`WARNING: --concurrency=${concurrency} can produce tiled/duplicated frames on scenes with big filters or 3D. Use the default (1) for deliverables.`);
+const glMode = val('gl') || 'angle'; // angle | swangle | swiftshader | egl | vulkan (diagnostics: see docs on tiled/duplicated frames)
+const frameRange = val('frames') ? val('frames').split('-').map(Number) : null; // --frames=355-420
 const onBrowserLog = (l) => { if (/\[film\]/.test(l.text)) console.warn('  ', l.text.replace(/^.*\[film\]/, '[film]').slice(0, 220)); };
 // ── automatic frame QA: washed-out / near-empty / flat (low-contrast) frames, flash windows exempt ──
 const qaFrame = (file) => {
@@ -112,7 +118,7 @@ if (flag('stills')) {
   const files = [];
   for (const f of frames) {
     const o = path.join(outDir, `${name}-${String(f).padStart(4, '0')}.png`);
-    await renderStill({composition: comp, serveUrl, output: o, frame: f, inputProps, scale, browserExecutable, chromiumOptions: {gl: 'angle'}, onBrowserLog, logLevel: 'error'});
+    await renderStill({composition: comp, serveUrl, output: o, frame: f, inputProps, scale, browserExecutable, chromiumOptions: {gl: glMode}, onBrowserLog, logLevel: 'error'});
     files.push(o);
     console.log('still', f, o);
   }
@@ -134,7 +140,7 @@ if (flag('stills')) {
 } else {
   const out = path.resolve(pos[1] ?? path.join(outDir, `${name}.mp4`));
   let last = -1;
-  await renderMedia({composition: comp, serveUrl, codec: 'h264', outputLocation: out, inputProps, scale, concurrency, browserExecutable, chromiumOptions: {gl: 'angle'}, onBrowserLog, logLevel: 'error', timeoutInMilliseconds: 180000,
+  await renderMedia({composition: comp, serveUrl, codec: 'h264', outputLocation: out, inputProps, scale, concurrency, ...(frameRange ? {frameRange} : {}), browserExecutable, chromiumOptions: {gl: glMode}, onBrowserLog, logLevel: 'error', timeoutInMilliseconds: 180000,
     onProgress: ({progress}) => { const p = Math.floor(progress * 10); if (p !== last) { last = p; process.stdout.write(`\r  rendering ${p * 10}%`); } }});
   console.log(`\nrendered ${out}  (${((fs.statSync(out).size) / 1e6).toFixed(1)} MB)`);
 }

@@ -5,7 +5,7 @@ Cada estilo trae: **look** (qué se ve), **firma de movimiento** (curvas, stagge
 Notas de lectura:
 - `f` = frames @30 fps. Con 120 bpm 1 beat = 15 f, con 150 bpm = 12 f, con 90 bpm = 20 f, con 60 bpm = 30 f.
 - «cortes/s» cuenta cortes de escena + internos (palabra por beat, `cutEveryBeats`).
-- IDs **M#.#** = catálogo de `director-motion` (`skills/director-motion-*` de este repositorio, 48 estilos); «—» = estilo sin equivalente generativo.
+- IDs **M#.#** = catálogo de `director-motion` (`skills/director-motion-*` del repositorio, 48 estilos); «—» = estilo sin equivalente generativo.
 - Los textos de los fragmentos son **ejemplos**: sustituir por el copy del usuario. Los `src` apuntan a `public/`; los de ejemplo (`clips/…`) no existen: sin archivo la escena pinta un placeholder.
 - Combinar: **1 estilo principal + 1 secundario** por pieza, nunca más (polinización cruzada: un estilo de movimiento + una referencia de otra disciplina + el motivo).
 
@@ -20,7 +20,7 @@ Notas de lectura:
 - **Movimiento:** `push` 0.08 sobre 6 beats (sine in-out), deriva sinusoidal ±0.8 % del lado menor; glint en el beat 2; cortes lentos (planos de 6 beats ≈ 0.3 cortes/s a 100 bpm), un flash de 2 f en el drop. Energía **media** (Alta si hay drop).
 - **Claves:** escena `aura-subject`; look `grade:bleach-bypass` (o `clean`); overlays `vignette:0.5`, `leak:0.6`; transición `flashlight` 6 f; texto `fade`/`tracking`.
 ```json
-{"identity":{"trickLine":"The trick is one motionless subject and a single flash on the drop so that confidence reads as stillness.","palette":{"bg":"#F3F2EE","ink":"#0D0D0F","accent":"#FFB020","extra":[]},"fonts":{"display":"Inter","body":"Inter","mono":"Space Mono"},"easing":"sineInOut","texture":{"grain":0,"halation":0.35,"vignette":0.3,"chroma":0},"look":"clean"},
+{"identity":{"trickLine":"The trick is one motionless subject and a single flash on the drop so that confidence reads as stillness.","palette": {"bg":"#F3F2EE","ink":"#0D0D0F","accent":"#BC7900","extra":["#3030E8"]},"fonts":{"display":"Inter","body":"Inter","mono":"Space Mono"},"easing":"sineInOut","texture":{"grain":0,"halation":0.35,"vignette":0.3,"chroma":0},"look":"clean"},
  "music":{"bpm":100,"energy":"media"},
  "scenes":[
   {"id":"aura1","type":"aura-subject","beats":6,"props":{"src":"clips/S01_hero.mp4","push":0.08,"glintBeat":2,"halation":0.45},"overlays":["vignette:0.5","leak:0.6"],"text":[{"content":"UNBOTHERED","role":"headline","anim":"tracking","at":{"beat":2},"pos":"bottom","align":"left"}]},
@@ -32,7 +32,7 @@ Notas de lectura:
 - **Movimiento:** **un corte por beat**, umbral que varía por corte (0.5/0.42/0.58), doodles con boil cada 2–3 f, stickers en ráfagas de 3 f. A 120 bpm = 2 cortes/s (Alta); a 150 bpm 2.5/s; para Katana real, `cutEveryBeats: 0.5`.
 - **Claves:** `zine-footage` (umbral propio) o `zine-subject`; looks `zine` / `xerox` / `xerox-key` / `duotone`; overlays `grain:0.6`, `doodles`, `stickers`, `rgbsplit`; transición `flashBurn` 6 f o `glitch`; texto `graffiti`.
 ```json
-{"identity":{"trickLine":"The trick is turning the clip into a photocopied zine with one acid colour, cutting on every beat so each hit is a new sheet.","palette":{"bg":"#F4F1EA","ink":"#0A0A0A","accent":"#C6FF00","extra":["#FF2E63"]},"fonts":{"display":"Archivo Black","body":"Inter","mono":"Space Mono"},"easing":"expoOut","texture":{"grain":0.18,"halation":0,"vignette":0,"chroma":0.3},"look":"clean"},
+{"identity":{"trickLine":"The trick is turning the clip into a photocopied zine with one acid colour, cutting on every beat so each hit is a new sheet.","palette": {"bg":"#F4F1EA","ink":"#0A0A0A","accent":"#739400","extra":["#FF2E63"]},"fonts":{"display":"Archivo Black","body":"Inter","mono":"Space Mono"},"easing":"expoOut","texture":{"grain":0.18,"halation":0,"vignette":0,"chroma":0.3},"look":"clean"},
  "music":{"bpm":120,"energy":"alta"},
  "scenes":[
   {"id":"zine-a","type":"zine-footage","beats":6,"props":{"src":"clips/S01_hook.mp4","cutEveryBeats":1,"inPoints":[0.5,2,3.5,5,1.2,4.2],"lightKey":"accent","doodles":true},"overlays":["grain:0.6","rgbsplit"]},
@@ -56,7 +56,7 @@ Notas de lectura:
 - **Movimiento:** cortes en **cada beat** (a 150 bpm, `cutEveryBeats: 0.5` = 5 cortes/s), `white` 4 f / `flashlight`, punch-in y shake de la energía `katana`. El flash cubre ≤ 2 f.
 - **Claves:** `footage` o `zine-footage` con `cutEveryBeats`; looks `grade:kawaii` / `grade:vivid`; overlays `strobe`, `glint`, `leak`; transiciones `white`, `flashlight`, `mosaic`; texto `k:pop`.
 ```json
-{"identity":{"trickLine":"The trick is a one-frame overexposure burn on every beat that hides each jump cut so the clip feels like one breath.","palette":{"bg":"#FFF4F8","ink":"#1A1020","accent":"#FF3D8B","extra":["#FFD23F","#3DDCFF"]},"fonts":{"display":"Archivo Black","body":"Inter","mono":"Space Mono"},"easing":"backOut","texture":{"grain":0.1,"halation":0.4,"vignette":0,"chroma":0.2},"look":"grade:kawaii"},
+{"identity":{"trickLine":"The trick is a one-frame overexposure burn on every beat that hides each jump cut so the clip feels like one breath.","palette": {"bg":"#FFF4F8","ink":"#1A1020","accent":"#FF3D8B","extra":["#AD8400","#0098BA"]},"fonts":{"display":"Archivo Black","body":"Inter","mono":"Space Mono"},"easing":"backOut","texture":{"grain":0.1,"halation":0.4,"vignette":0,"chroma":0.2},"look":"grade:kawaii"},
  "music":{"bpm":150,"energy":"katana"},
  "scenes":[
   {"id":"cuts","type":"footage","beats":8,"props":{"src":"clips/S03_selfie.mp4","cutEveryBeats":0.5,"inPoints":[0.1,0.9,1.7,2.5,3.3,4.1,4.9,5.7]},"overlays":["strobe:0.6","glint"],"text":[{"content":"ON BEAT","role":"headline","anim":"k:pop","at":{"beat":2},"align":"center","pos":"center"}]},
@@ -91,7 +91,7 @@ Notas de lectura:
 - **Movimiento:** graffiti en modo `write` (3 f por letra) o `slam` (escala [1.3, .9, 1.06, 1]); stickers pop en 4 f (escala [1.4, .9, 1.05, 1]) en ráfagas de 3–4 a 3 f; boil de línea cada 2–3 f.
 - **Claves:** `zine-subject` (incluye Graffiti + Stickers + Doodles); o escena `solid` + textAnim `graffiti` + overlay `stickers`.
 ```json
-{"identity":{"trickLine":"The trick is a marker tag that writes itself over a photocopied portrait while stickers pop in bursts of three on the drum fills.","palette":{"bg":"#F6F1E7","ink":"#111111","accent":"#FF3D8B","extra":["#FFD23F","#3DDCFF"]},"fonts":{"display":"Archivo Black","body":"Inter","mono":"Space Mono"},"easing":"backOut","texture":{"grain":0.15,"halation":0,"vignette":0,"chroma":0.2},"look":"clean"},
+{"identity":{"trickLine":"The trick is a marker tag that writes itself over a photocopied portrait while stickers pop in bursts of three on the drum fills.","palette": {"bg":"#F6F1E7","ink":"#111111","accent":"#FF3586","extra":["#AD8400","#0098BA"]},"fonts":{"display":"Archivo Black","body":"Inter","mono":"Space Mono"},"easing":"backOut","texture":{"grain":0.15,"halation":0,"vignette":0,"chroma":0.2},"look":"clean"},
  "music":{"bpm":120,"energy":"alta"},
  "scenes":[
   {"id":"tag","type":"zine-subject","beats":4,"props":{"src":"clips/S02_hero.mp4","tag":"MY STREET","doodles":2,"stickers":true,"look":"xerox"}},
@@ -132,7 +132,7 @@ Notas de lectura:
 - **Movimiento:** `quartInOut` global; palabras que deslizan por la rejilla (expo-out, stagger 2 f), máscara de líneas, nada sale, se corta; 1 punch en la palabra clave. Media (0.8–1 cortes/s, 90–120 bpm).
 - **Claves:** `kinetic-swiss` (`grid` / `statement`), `grid-intro`; transición `wipe` 6 f / `slide` 8 f; textAnim `mask`, `slide-up`.
 ```json
-{"identity":{"trickLine":"The trick is Swiss grid words sliding on a 12-column rhythm, one statement per two beats, so the brand reads as order in motion.","palette":{"bg":"#F2EFE8","ink":"#121212","accent":"#FF4B1F","extra":["#1D3FFF","#FFC400"]},"fonts":{"display":"Archivo Black","body":"Inter","mono":"Space Mono"},"easing":"quartInOut","texture":{"grain":0.1,"halation":0,"vignette":0,"chroma":0},"look":"clean"},
+{"identity":{"trickLine":"The trick is Swiss grid words sliding on a 12-column rhythm, one statement per two beats, so the brand reads as order in motion.","palette": {"bg":"#F2EFE8","ink":"#121212","accent":"#FF3F10","extra":["#1D3FFF","#6C9400"]},"fonts":{"display":"Archivo Black","body":"Inter","mono":"Space Mono"},"easing":"quartInOut","texture":{"grain":0.1,"halation":0,"vignette":0,"chroma":0},"look":"clean"},
  "music":{"bpm":120,"energy":"media"},
  "scenes":[
   {"id":"grid","type":"kinetic-swiss","beats":4,"props":{"mode":"grid","words":["FORM","FOLLOWS","RHYTHM"],"accentDot":true},"text":[{"content":"STUDIO / 2026","role":"tag","anim":"type","at":{"beat":0}}]},
@@ -203,7 +203,7 @@ Notas de lectura:
 - **Movimiento:** `sineInOut`; tracking 0.18→0.08 em en ≥ 24 f, fade lento 12 f entre planos; 60 bpm (1 beat = 30 f); 0.3–0.4 cortes/s. **Calma**.
 - **Claves:** `luxury-title`, `footage` con zoom 1→1.1, `paper-cut`; textAnim `tracking`; transición `fade` 12 f.
 ```json
-{"identity":{"trickLine":"The trick is slow tracking serif type held for a full breath per beat so the brand feels unhurried and expensive.","palette":{"bg":"#EFE9DD","ink":"#1A1714","accent":"#B08D57","extra":["#6B1E2B","#2B2A33"]},"fonts":{"display":"Playfair Display","body":"Inter","mono":"Space Mono"},"easing":"sineInOut","texture":{"grain":0.08,"halation":0.3,"vignette":0.35,"chroma":0.05,"grade":{"contrast":1.04,"saturate":0.92,"brightness":1}},"look":"clean"},
+{"identity":{"trickLine":"The trick is slow tracking serif type held for a full breath per beat so the brand feels unhurried and expensive.","palette": {"bg":"#EFE9DD","ink":"#1A1714","accent":"#9E7D4A","extra":["#6B1E2B","#1B1548"]},"fonts":{"display":"Playfair Display","body":"Inter","mono":"Space Mono"},"easing":"sineInOut","texture":{"grain":0.08,"halation":0.3,"vignette":0.35,"chroma":0.05,"grade":{"contrast":1.04,"saturate":0.92,"brightness":1}},"look":"clean"},
  "music":{"bpm":60,"energy":"calma"},
  "scenes":[
   {"id":"plate","type":"footage","beats":3,"props":{"src":"clips/S01_plate.mp4"},"scheme":"dark","camera":{"zoom":[1,1.1]},"text":[{"content":"AUTUMN / WINTER 26","role":"tag","anim":"fade","at":{"beat":0.5}},{"content":"Objects of quiet desire","role":"headline","anim":"tracking","at":{"beat":1},"align":"center","pos":"center"}]},
@@ -267,7 +267,7 @@ Notas de lectura:
 - **Movimiento:** dolly 0→260 px + truck, `quartInOut`; barrido de luz de 14 f en el beat 1; planos de 4–6 beats; Media.
 - **Claves:** `parallax-stack` (foto en `src`); overlays `dustMotes`, `lightSweep`; textAnim `mask`.
 ```json
-{"identity":{"trickLine":"The trick is a flat photograph cut into four depth layers that slide past each other so a still becomes a place.","palette":{"bg":"#14161C","ink":"#F2F0EA","accent":"#FF7A2A","extra":["#2B3A67","#FFD1A1"]},"fonts":{"display":"Archivo Black","body":"Inter","mono":"Space Mono"},"easing":"quartInOut","texture":{"grain":0.1,"halation":0.2,"vignette":0.4,"chroma":0.05},"look":"clean"},
+{"identity":{"trickLine":"The trick is a flat photograph cut into four depth layers that slide past each other so a still becomes a place.","palette": {"bg":"#14161C","ink":"#F2F0EA","accent":"#FF7A2A","extra":["#4862AD","#FFE9A1"]},"fonts":{"display":"Archivo Black","body":"Inter","mono":"Space Mono"},"easing":"quartInOut","texture":{"grain":0.1,"halation":0.2,"vignette":0.4,"chroma":0.05},"look":"clean"},
  "music":{"bpm":90,"energy":"media"},
  "scenes":[
   {"id":"depth","type":"parallax-stack","beats":6,"props":{"text":"LAND","src":"brand/photo.jpg"},"overlays":["dustMotes:0.8"]},
@@ -279,7 +279,7 @@ Notas de lectura:
 - **Movimiento:** blobs ruido simplex con pop de 1 beat (overshoot), titular `blurIn` (stagger 2 f, 22 f); transición `liquidWipe` 22 f; 0.5 cortes/s. Media.
 - **Claves:** `liquid-hero`; transición `liquidWipe`, `shapeMask`; textAnim `char:blurIn`.
 ```json
-{"identity":{"trickLine":"The trick is a liquid shape that swells under the headline and then swallows the frame as the wipe into the next scene.","palette":{"bg":"#FFF3E6","ink":"#1B1038","accent":"#FF4D8D","extra":["#7C5CFF","#FFD23F"]},"fonts":{"display":"Archivo Black","body":"Inter","mono":"Space Mono"},"easing":"expoOut","texture":{"grain":0.05,"halation":0,"vignette":0,"chroma":0},"look":"clean"},
+{"identity":{"trickLine":"The trick is a liquid shape that swells under the headline and then swallows the frame as the wipe into the next scene.","palette": {"bg":"#FFF3E6","ink":"#1B1038","accent":"#FF3E83","extra":["#7C5CFF","#AD8400"]},"fonts":{"display":"Archivo Black","body":"Inter","mono":"Space Mono"},"easing":"expoOut","texture":{"grain":0.05,"halation":0,"vignette":0,"chroma":0},"look":"clean"},
  "music":{"bpm":100,"energy":"media"},
  "scenes":[
   {"id":"l1","type":"liquid-hero","beats":4,"props":{"text":"MAKE IT FLOW","preset":"blurIn"}},
@@ -295,7 +295,7 @@ Notas de lectura:
 - **Movimiento:** stop-motion «a doses» (el jitter cambia cada 2 f), aparición a pops por formas con `delayBeat` escalonado de 0.5 beat; transición `wipe`/`fade`; 60–90 bpm; 0.5 cortes/s. Calma–Media.
 - **Claves:** `paper-cut`; transición `fade` 12 f; textAnim `fade`/`tracking`.
 ```json
-{"identity":{"trickLine":"The trick is shapes cut from a single sheet that pop in on twos so the film looks hand-animated, one beat per piece.","palette":{"bg":"#F1E8D6","ink":"#1D1A16","accent":"#E4572E","extra":["#2E86AB","#F6AE2D"]},"fonts":{"display":"Playfair Display","body":"Inter","mono":"Space Mono"},"easing":"sineInOut","texture":{"grain":0.12,"halation":0,"vignette":0.2,"chroma":0},"look":"clean"},
+{"identity":{"trickLine":"The trick is shapes cut from a single sheet that pop in on twos so the film looks hand-animated, one beat per piece.","palette": {"bg":"#F1E8D6","ink":"#1D1A16","accent":"#E4572E","extra":["#2E86AB","#893A06"]},"fonts":{"display":"Playfair Display","body":"Inter","mono":"Space Mono"},"easing":"sineInOut","texture":{"grain":0.12,"halation":0,"vignette":0.2,"chroma":0},"look":"clean"},
  "music":{"bpm":90,"energy":"media"},
  "scenes":[
   {"id":"cut","type":"paper-cut","beats":4,"props":{"shapes":[{"kind":"circle","x":0.5,"y":0.38,"size":0.6,"color":"accent","delayBeat":0},{"kind":"rect","x":0.4,"y":0.72,"size":0.34,"aspect":2,"rotate":-8,"color":"fg","delayBeat":0.5},{"kind":"tri","x":0.74,"y":0.6,"size":0.32,"rotate":12,"color":"extra0","delayBeat":1},{"kind":"blob","x":0.22,"y":0.22,"size":0.2,"color":"extra1","delayBeat":1.5}]},"text":[{"content":"Cut from a single sheet.","role":"sub","anim":"fade","at":{"beat":2},"align":"center"}]}]}
@@ -306,7 +306,7 @@ Notas de lectura:
 - **Movimiento:** construcción por piezas en secuencia con `expoOut`, 12–16 f cada una; `slide` 8 f entre escenas; 90–100 bpm; Media.
 - **Claves:** `bauhaus`; transición `slide`.
 ```json
-{"identity":{"trickLine":"The trick is three primitives assembling into a composition on successive beats so the logic of the brand is built in front of you.","palette":{"bg":"#F2EEE3","ink":"#151515","accent":"#E63B2E","extra":["#1F4FD8","#F5C400"]},"fonts":{"display":"Archivo Black","body":"Inter","mono":"Space Mono"},"easing":"quartInOut","texture":{"grain":0.06,"halation":0,"vignette":0,"chroma":0},"look":"clean"},
+{"identity":{"trickLine":"The trick is three primitives assembling into a composition on successive beats so the logic of the brand is built in front of you.","palette": {"bg":"#F2EEE3","ink":"#151515","accent":"#E63B2E","extra":["#1F4FD8","#786000"]},"fonts":{"display":"Archivo Black","body":"Inter","mono":"Space Mono"},"easing":"quartInOut","texture":{"grain":0.06,"halation":0,"vignette":0,"chroma":0},"look":"clean"},
  "music":{"bpm":100,"energy":"media"},
  "scenes":[
   {"id":"bh","type":"bauhaus","beats":4,"props":{},"text":[{"content":"Built from three shapes.","role":"sub","anim":"slide-up","at":{"beat":1.5},"align":"center"}]},
@@ -318,7 +318,7 @@ Notas de lectura:
 - **Movimiento:** rebotes `backOut` (≈ 10 % de overshoot), stagger 3–4 f, rotaciones; `slide` entre escenas; 100–120 bpm; Media–Alta.
 - **Claves:** `memphis`; `easing: backOut`; textAnim `pop`.
 ```json
-{"identity":{"trickLine":"The trick is everything bouncing with hard offset shadows on the beat so the screen feels like a toy that just woke up.","palette":{"bg":"#FFF7E8","ink":"#1C1230","accent":"#FF4D8D","extra":["#FFD23F","#2EC4B6","#7C5CFF"]},"fonts":{"display":"Archivo Black","body":"Inter","mono":"Space Mono"},"easing":"backOut","texture":{"grain":0.05,"halation":0,"vignette":0,"chroma":0},"look":"clean"},
+{"identity":{"trickLine":"The trick is everything bouncing with hard offset shadows on the beat so the screen feels like a toy that just woke up.","palette": {"bg":"#FFF7E8","ink":"#1C1230","accent":"#FF4588","extra":["#AD8400","#259F93","#7C5CFF"]},"fonts":{"display":"Archivo Black","body":"Inter","mono":"Space Mono"},"easing":"backOut","texture":{"grain":0.05,"halation":0,"vignette":0,"chroma":0},"look":"clean"},
  "music":{"bpm":120,"energy":"media"},
  "scenes":[
   {"id":"mem","type":"memphis","beats":4,"props":{},"text":[{"content":"Built for teams that ship.","role":"headline","anim":"pop","at":{"beat":0.5},"align":"center","pos":"top"}]}]}
@@ -329,7 +329,7 @@ Notas de lectura:
 - **Movimiento:** desregistro de ~0.6 % del lado menor en vibración permanente; palabra grande + círculo de acento; cortes secos; 90–100 bpm; Media.
 - **Claves:** `riso`; looks `clean`; overlays `halftone:0.8`, `grain:0.5`.
 ```json
-{"identity":{"trickLine":"The trick is two inks that never line up twice, so every frame looks freshly pulled from the press.","palette":{"bg":"#F3EBDD","ink":"#1B2A6B","accent":"#FF5A4E","extra":["#1B2A6B"]},"fonts":{"display":"Archivo Black","body":"Inter","mono":"Space Mono"},"easing":"expoOut","texture":{"grain":0.15,"halation":0,"vignette":0.1,"chroma":0},"look":"clean"},
+{"identity":{"trickLine":"The trick is two inks that never line up twice, so every frame looks freshly pulled from the press.","palette": {"bg":"#F3EBDD","ink":"#1B2A6B","accent":"#FF3628","extra":["#1B526B"]},"fonts":{"display":"Archivo Black","body":"Inter","mono":"Space Mono"},"easing":"expoOut","texture":{"grain":0.15,"halation":0,"vignette":0.1,"chroma":0},"look":"clean"},
  "music":{"bpm":90,"energy":"media"},
  "scenes":[
   {"id":"riso","type":"riso","beats":4,"props":{"text":"PRINT"},"overlays":["halftone:0.8","grain:0.5"],"text":[{"content":"Two inks. No excuses.","role":"tag","anim":"fade","at":{"beat":1}}]}]}
@@ -454,7 +454,7 @@ Notas de lectura:
 - **Movimiento:** `easeInOutSine`, sin `spring` ni acumuladores, 1 ciclo por escena; 60 bpm; Calma. El motor no trae una escena de loop: se escribe una (sonnet, `componentes.md §Escenas propias`) y se registra con `registerScene`; el fragmento usa `bauhaus` solo como **borrador** de ritmo (no es un loop perfecto; no entregarlo como tal).
 - **Claves:** escena propia `loop-geo` (cuando exista); mientras: `bauhaus`/`memphis`.
 ```json
-{"identity":{"trickLine":"The trick is a shape whose motion is a pure function of the loop phase so the last frame hands off to the first with no seam.","palette":{"bg":"#F3EFE6","ink":"#16161A","accent":"#FF4B1F","extra":["#1D3FFF"]},"fonts":{"display":"Inter","body":"Inter","mono":"Space Mono"},"easing":"sineInOut","texture":{"grain":0.04,"halation":0,"vignette":0,"chroma":0},"look":"clean"},
+{"identity":{"trickLine":"The trick is a shape whose motion is a pure function of the loop phase so the last frame hands off to the first with no seam.","palette": {"bg":"#F3EFE6","ink":"#16161A","accent":"#FF3F10","extra":["#1D3FFF"]},"fonts":{"display":"Inter","body":"Inter","mono":"Space Mono"},"easing":"sineInOut","texture":{"grain":0.04,"halation":0,"vignette":0,"chroma":0},"look":"clean"},
  "music":{"bpm":60,"energy":"calma"},
  "scenes":[
   {"id":"loop","type":"bauhaus","beats":4,"props":{}}]}

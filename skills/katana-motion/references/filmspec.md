@@ -38,7 +38,7 @@ Todo es determinista (`meta.seed`). El CLI (`scripts/render-spec.mjs`) valida co
 |---|---|---|---|
 | `trickLine` | string ≥ 8 | «The trick is one idea on every beat so that it sticks.» | **Escríbela siempre**; el default es un relleno. Error si < 8 caracteres: `trickLine is required: "The trick is <device> on <timing> so that <effect>"` |
 | `motif` | string | `''` | el motivo visual recurrente (una frase) |
-| `palette.bg` / `.ink` / `.accent` | HEX `#rgb`/`#rrggbb` | `#F4F1EA` / `#111111` / `#C6FF00` | error de HEX: `must be a HEX colour such as "#C6FF00" or "#fff"` |
+| `identity.palette` | **nombre** de la biblioteca (`"katana-acid"`) **o** objeto `{bg, ink, accent, extra[]}` (HEX `#rgb`/`#rrggbb`) | omitida = `swiss-signal` (`#F4F1EA`/`#111111`/`#E8341C` + 3 extras); una paleta parcial conserva solo sus colores | **se audita**: errores (ink/bg < 3, accent o extras < 1.8 sobre bg, colores casi iguales ΔE < 10) bloquean el render y sugieren la paleta más cercana; avisos por contraste < 4.5/3 y por parejas confundibles para daltónicos. Ver `paletas.md`. Nombre desconocido: `unknown palette "x" — use one of: …` |
 | `palette.extra` | HEX[] | `[]` | tintas extra (`extra0…`), usadas por paper-cut, memphis, riso, liquid-hero, stickers |
 | `fonts.display` / `.body` / `.mono` | string | `Anton` / `Inter` / `Space Mono` | embebidas: `Anton`, `Inter`, `Space Mono`, `Playfair Display`, `Archivo Black` (+ alias `condensed`, `sans`, `mono`, `serif`, `heavy`). Cualquier otra familia de Google Fonts se carga al vuelo (necesita red; bloquea el render con `delayRender` hasta cargar). Desconocida → aviso y fallback |
 | `easing` | `'expoOut' \| 'quartInOut' \| 'backOut' \| 'sineInOut'` | `expoOut` | curva de transiciones, cámara y animaciones de texto que reciben `ease` |
@@ -46,6 +46,7 @@ Todo es determinista (`meta.seed`). El CLI (`scripts/render-spec.mjs`) valida co
 | `texture.halation` | 0–1 | 0 | bloom cálido (gradientes `screen`, sin filtro de pantalla completa) |
 | `texture.vignette` | 0–1 | 0 | |
 | `texture.chroma` | 0–1 | 0 | franja cromática: `chroma × 2.6 px` (@1080) + picos en glitches |
+| `identity.flash` | `off` \| `soft` \| `full` | **`soft`** | política de destellos a pantalla completa. `off`: sin destellos de energía, las transiciones tipo flash (`flashlight`, `white`, `flashBurn`, `flashAccent`, `flashBurnSoft`) pasan a dip negro / fundido y el gancho no invierte. `soft`: destellos de energía **solo en color de acento al 30 %** (nunca blancos), mismas transiciones suavizadas, sin inversión. `full`: Katana clásico (blanco 70 % / acento 80 %, `flashlight`/`flashBurn`, inversión de 1 frame en el gancho). Si el usuario se queja de «destellos blancos» o parpadeo → `off` |
 | `texture.grade` | `{contrast 0.5–2 =1, saturate 0–2 =1, brightness 0.5–1.5 =1}` | omitido | CSS `contrast() saturate() brightness()` global |
 | `look` | clave de look | `'clean'` | §8.4; se aplica a escenas `lookable` (footage…) o a todas si el look es `scope: 'all'` (`grade:*`) |
 
@@ -232,7 +233,7 @@ Copiados de `engine/src/film/examples/` (se renderizan tal cual: `node scripts/r
 {
   "version": 1,
   "meta": {
-    "title": "VOLT-9 \u2014 Katana sneaker drop",
+    "title": "VOLT-9 — Katana sneaker drop",
     "format": "9:16",
     "fps": 30,
     "durationSec": 15,
@@ -268,10 +269,11 @@ Copiados de `engine/src/film/examples/` (se renderizan tal cual: `node scripts/r
         "brightness": 1
       }
     },
-    "look": "clean"
+    "look": "clean",
+    "flash": "full"
   },
   "music": {
-    "comment": "TEST ASSET (synthesized click loop) \u2014 replace with licensed music before delivery",
+    "comment": "TEST ASSET (synthesized click loop) — replace with licensed music before delivery",
     "src": "film/TEST-beat-120.wav",
     "bpm": 120,
     "offsetSec": 0,
@@ -488,31 +490,170 @@ Copiados de `engine/src/film/examples/` (se renderizan tal cual: `node scripts/r
 ```json
 {
   "version": 1,
-  "meta": {"title": "Stackwise 3.0 — SaaS launch", "format": "16:9", "fps": 30, "durationSec": 20, "seed": 11},
+  "meta": {
+    "title": "Stackwise 3.0 — SaaS launch",
+    "format": "16:9",
+    "fps": 30,
+    "durationSec": 20,
+    "seed": 11
+  },
   "identity": {
     "trickLine": "The trick is a self-drawing grid that becomes a 3D dashboard on the downbeat so that the product feels engineered.",
     "motif": "navy product UI, mint accent, liquid and shape wipes, HUD dials",
-    "palette": {"bg": "#0A1730", "ink": "#F3F1EC", "accent": "#2EE6A6", "extra": ["#7C5CFF", "#FFB020", "#FF5C8A"]},
-    "fonts": {"display": "Inter", "body": "Inter", "mono": "Space Mono"},
+    "palette": {
+      "bg": "#0A1730",
+      "ink": "#F3F1EC",
+      "accent": "#2EE6A6",
+      "extra": [
+        "#7C5CFF",
+        "#FFB020",
+        "#FF5C8A"
+      ]
+    },
+    "fonts": {
+      "display": "Inter",
+      "body": "Inter",
+      "mono": "Space Mono"
+    },
     "easing": "expoOut",
-    "texture": {"grain": 0.08, "halation": 0.15, "vignette": 0.3, "chroma": 0.3},
-    "look": "clean"
+    "texture": {
+      "grain": 0.08,
+      "halation": 0.15,
+      "vignette": 0.3,
+      "chroma": 0.3
+    },
+    "look": "clean",
+    "flash": "soft"
   },
-  "music": {"comment": "TEST ASSET (synthesized click loop) — replace with licensed music before delivery", "src": "film/TEST-beat-90.wav", "bpm": 90, "offsetSec": 0, "energy": "alta"},
+  "music": {
+    "comment": "TEST ASSET (synthesized click loop) — replace with licensed music before delivery",
+    "src": "film/TEST-beat-90.wav",
+    "bpm": 90,
+    "offsetSec": 0,
+    "energy": "alta"
+  },
   "scenes": [
-    {"id": "grid", "type": "grid-intro", "beats": 4, "props": {"text": "SHIP WITH\nCONFIDENCE", "sub": "stackwise 3.0 / release notes"}},
-    {"id": "promise", "type": "kinetic-headline", "beats": 6, "props": {"text": "Your whole stack,\n*one* heartbeat.", "label": "now in public beta", "grid": true},
-      "transitionIn": {"type": "liquidWipe", "durationFrames": 22}},
-    {"id": "cards", "type": "cards-3d", "beats": 8, "props": {"cards": [{"title": "DEPLOYS", "value": "1,284", "sub": "+22% this week"}, {"title": "UPTIME", "value": "99.99%", "sub": "30 days"}, {"title": "COST", "value": "-31%", "sub": "vs last quarter"}, {"title": "LATENCY", "value": "41 ms", "sub": "p95 global"}]},
-      "transitionIn": {"type": "shapeMask", "durationFrames": 22},
-      "text": [{"content": "LIVE DASHBOARD", "role": "tag", "anim": "fade", "at": {"beat": 0.5}}]},
-    {"id": "hud", "type": "hud-stat", "beats": 4, "props": {"value": 99, "unit": "%", "label": "UPTIME", "readouts": ["REGION EU-W", "NODES 214", "P95 41 MS", "ERR 0.01%"]},
-      "transitionIn": {"type": "slicedSlide", "durationFrames": 20}},
-    {"id": "services", "type": "counter-stat", "beats": 4, "props": {"value": 214, "label": "services synced in 3.2 seconds", "caption": "one command", "align": "left"}, "scheme": "light",
-      "transitionIn": {"type": "lightLeak", "durationFrames": 18},
-      "overlays": [{"key": "lightSweep", "params": {"beat": 1.5}}]}
+    {
+      "id": "grid",
+      "type": "grid-intro",
+      "beats": 4,
+      "props": {
+        "text": "SHIP WITH\nCONFIDENCE",
+        "sub": "stackwise 3.0 / release notes"
+      }
+    },
+    {
+      "id": "promise",
+      "type": "kinetic-headline",
+      "beats": 6,
+      "props": {
+        "text": "Your whole stack,\n*one* heartbeat.",
+        "label": "now in public beta",
+        "grid": true
+      },
+      "transitionIn": {
+        "type": "liquidWipe",
+        "durationFrames": 22
+      }
+    },
+    {
+      "id": "cards",
+      "type": "cards-3d",
+      "beats": 8,
+      "props": {
+        "cards": [
+          {
+            "title": "DEPLOYS",
+            "value": "1,284",
+            "sub": "+22% this week"
+          },
+          {
+            "title": "UPTIME",
+            "value": "99.99%",
+            "sub": "30 days"
+          },
+          {
+            "title": "COST",
+            "value": "-31%",
+            "sub": "vs last quarter"
+          },
+          {
+            "title": "LATENCY",
+            "value": "41 ms",
+            "sub": "p95 global"
+          }
+        ]
+      },
+      "transitionIn": {
+        "type": "shapeMask",
+        "durationFrames": 22
+      },
+      "text": [
+        {
+          "content": "LIVE DASHBOARD",
+          "role": "tag",
+          "anim": "fade",
+          "at": {
+            "beat": 0.5
+          }
+        }
+      ]
+    },
+    {
+      "id": "hud",
+      "type": "hud-stat",
+      "beats": 4,
+      "props": {
+        "value": 99,
+        "unit": "%",
+        "label": "UPTIME",
+        "readouts": [
+          "REGION EU-W",
+          "NODES 214",
+          "P95 41 MS",
+          "ERR 0.01%"
+        ]
+      },
+      "transitionIn": {
+        "type": "slicedSlide",
+        "durationFrames": 20
+      }
+    },
+    {
+      "id": "services",
+      "type": "counter-stat",
+      "beats": 4,
+      "props": {
+        "value": 214,
+        "label": "services synced in 3.2 seconds",
+        "caption": "one command",
+        "align": "left"
+      },
+      "scheme": "light",
+      "transitionIn": {
+        "type": "lightLeak",
+        "durationFrames": 18
+      },
+      "overlays": [
+        {
+          "key": "lightSweep",
+          "params": {
+            "beat": 1.5
+          }
+        }
+      ]
+    }
   ],
-  "endCard": {"brand": "Stackwise", "cta": "Start free", "url": "stackwise.example", "beats": 4, "transitionIn": {"type": "fade", "durationFrames": 10}}
+  "endCard": {
+    "brand": "Stackwise",
+    "cta": "Start free",
+    "url": "stackwise.example",
+    "beats": 4,
+    "transitionIn": {
+      "type": "fade",
+      "durationFrames": 10
+    }
+  }
 }
 ```
 
@@ -528,28 +669,116 @@ Copiados de `engine/src/film/examples/` (se renderizan tal cual: `node scripts/r
 ```json
 {
   "version": 1,
-  "meta": {"title": "AURELIA — luxury product", "format": "1:1", "fps": 30, "durationSec": 12, "seed": 5},
+  "meta": {
+    "title": "AURELIA — luxury product",
+    "format": "1:1",
+    "fps": 30,
+    "durationSec": 12,
+    "seed": 5
+  },
   "identity": {
     "trickLine": "The trick is a gold bevelled title that hands off to a slow turntable and a light sweep so that the product feels like a jewel.",
     "motif": "black lacquer, gold bevel, sodium-vapour grade, slow light sweeps",
-    "palette": {"bg": "#0C0A08", "ink": "#F2E9D8", "accent": "#C9A24B", "extra": ["#6B1E2B", "#2B2A33"]},
-    "fonts": {"display": "Playfair Display", "body": "Inter", "mono": "Space Mono"},
+    "palette": "amber-prestige",
+    "fonts": {
+      "display": "Playfair Display",
+      "body": "Inter",
+      "mono": "Space Mono"
+    },
     "easing": "sineInOut",
-    "texture": {"grain": 0.1, "halation": 0.3, "vignette": 0.4, "chroma": 0.15, "grade": {"contrast": 1.05, "saturate": 0.95, "brightness": 1}},
-    "look": "grade:sodium"
+    "texture": {
+      "grain": 0.1,
+      "halation": 0.3,
+      "vignette": 0.4,
+      "chroma": 0.15,
+      "grade": {
+        "contrast": 1.05,
+        "saturate": 0.95,
+        "brightness": 1
+      }
+    },
+    "look": "grade:sodium",
+    "flash": "off"
   },
-  "music": {"comment": "TEST ASSET (synthesized click loop) — replace with licensed music before delivery", "src": "film/TEST-beat-60.wav", "bpm": 60, "offsetSec": 0, "energy": "calma"},
+  "music": {
+    "comment": "TEST ASSET (synthesized click loop) — replace with licensed music before delivery",
+    "src": "film/TEST-beat-60.wav",
+    "bpm": 60,
+    "offsetSec": 0,
+    "energy": "calma"
+  },
   "scenes": [
-    {"id": "title", "type": "text3d-title", "beats": 3, "props": {"text": "AURELIA"}, "overlays": ["vignette"]},
-    {"id": "turntable", "type": "product-3d", "beats": 4, "props": {"spin": 200},
-      "transitionIn": {"type": "lightLeak", "durationFrames": 18},
-      "overlays": [{"key": "lightSweep", "params": {"beats": [1.5], "duration": 16}}],
-      "text": [{"content": "Eau de parfum — N°5", "role": "tag", "anim": "fade", "at": {"beat": 1.5}, "align": "center"}]},
-    {"id": "depth", "type": "parallax-stack", "beats": 3, "props": {"text": "FORM"},
-      "transitionIn": {"type": "fade", "durationFrames": 12},
-      "camera": {"push": 0.03}}
+    {
+      "id": "title",
+      "type": "text3d-title",
+      "beats": 3,
+      "props": {
+        "text": "AURELIA"
+      },
+      "overlays": [
+        "vignette"
+      ]
+    },
+    {
+      "id": "turntable",
+      "type": "product-3d",
+      "beats": 4,
+      "props": {
+        "spin": 200
+      },
+      "transitionIn": {
+        "type": "lightLeak",
+        "durationFrames": 18
+      },
+      "overlays": [
+        {
+          "key": "lightSweep",
+          "params": {
+            "beats": [
+              1.5
+            ],
+            "duration": 16
+          }
+        }
+      ],
+      "text": [
+        {
+          "content": "Eau de parfum — N°5",
+          "role": "tag",
+          "anim": "fade",
+          "at": {
+            "beat": 1.5
+          },
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "depth",
+      "type": "parallax-stack",
+      "beats": 3,
+      "props": {
+        "text": "FORM"
+      },
+      "transitionIn": {
+        "type": "fade",
+        "durationFrames": 12
+      },
+      "camera": {
+        "push": 0.03
+      }
+    }
   ],
-  "endCard": {"brand": "AURELIA", "cta": "Discover", "url": "aurelia.example", "beats": 2, "transitionIn": {"type": "fade", "durationFrames": 12}}
+  "endCard": {
+    "brand": "AURELIA",
+    "cta": "Discover",
+    "url": "aurelia.example",
+    "beats": 2,
+    "transitionIn": {
+      "type": "fade",
+      "durationFrames": 12
+    }
+  }
 }
 ```
 
@@ -567,7 +796,7 @@ Copiados de `engine/src/film/examples/` (se renderizan tal cual: `node scripts/r
 {
   "version": 1,
   "meta": {
-    "title": "FALL \u2014 lyric video",
+    "title": "FALL — lyric video",
     "format": "9:16",
     "fps": 30,
     "durationSec": 15,
@@ -597,10 +826,11 @@ Copiados de `engine/src/film/examples/` (se renderizan tal cual: `node scripts/r
       "vignette": 0.35,
       "chroma": 0.4
     },
-    "look": "duotone"
+    "look": "duotone",
+    "flash": "full"
   },
   "music": {
-    "comment": "TEST ASSET (synthesized click loop) \u2014 replace with licensed music before delivery",
+    "comment": "TEST ASSET (synthesized click loop) — replace with licensed music before delivery",
     "src": "film/TEST-beat-100.wav",
     "bpm": 100,
     "offsetSec": 0,
@@ -743,25 +973,115 @@ Copiados de `engine/src/film/examples/` (se renderizan tal cual: `node scripts/r
 ```json
 {
   "version": 1,
-  "meta": {"title": "HALCYON — brand mark reveal", "format": "16:9", "fps": 30, "durationSec": 10, "seed": 4},
+  "meta": {
+    "title": "HALCYON — brand mark reveal",
+    "format": "16:9",
+    "fps": 30,
+    "durationSec": 10,
+    "seed": 4
+  },
   "identity": {
     "trickLine": "The trick is a shape that morphs into the logo, then liquid colour and a confetti burst on the downbeat so the mark feels earned.",
     "motif": "vermilion on near-black, liquid blobs, bloom",
-    "palette": {"bg": "#0A0A14", "ink": "#F6F3EE", "accent": "#FF4D2E", "extra": ["#3A5BFF", "#FFC83D"]},
-    "fonts": {"display": "Archivo Black", "body": "Inter", "mono": "Space Mono"},
+    "palette": {
+      "bg": "#0A0A14",
+      "ink": "#F6F3EE",
+      "accent": "#FF4D2E",
+      "extra": [
+        "#3A5BFF",
+        "#FFC83D"
+      ]
+    },
+    "fonts": {
+      "display": "Archivo Black",
+      "body": "Inter",
+      "mono": "Space Mono"
+    },
     "easing": "expoOut",
-    "texture": {"grain": 0.1, "halation": 0.2, "vignette": 0.3, "chroma": 0.2},
-    "look": "clean"
+    "texture": {
+      "grain": 0.1,
+      "halation": 0.2,
+      "vignette": 0.3,
+      "chroma": 0.2
+    },
+    "look": "clean",
+    "flash": "soft"
   },
-  "music": {"comment": "TEST ASSET (synthesized click loop) — replace with licensed music before delivery", "src": "film/TEST-beat-120.wav", "bpm": 120, "offsetSec": 0, "energy": "media"},
+  "music": {
+    "comment": "TEST ASSET (synthesized click loop) — replace with licensed music before delivery",
+    "src": "film/TEST-beat-120.wav",
+    "bpm": 120,
+    "offsetSec": 0,
+    "energy": "media"
+  },
   "scenes": [
-    {"id": "mark", "type": "morph-logo", "beats": 6, "props": {"shapes": ["circle", "star", "hex", "squircle"], "brand": "HALCYON", "tagline": "calm, in motion"}, "overlays": ["bloom:0.8"]},
-    {"id": "liquid", "type": "liquid-hero", "beats": 6, "props": {"text": "FEEL THE FLOW", "preset": "blurIn"},
-      "transitionIn": {"type": "liquidWipe", "durationFrames": 22}},
-    {"id": "finale", "type": "particles-finale", "beats": 4, "props": {"text": "HELLO WORLD", "bursts": [0.5, 2, 3]},
-      "transitionIn": {"type": "shapeMask", "durationFrames": 20}, "overlays": [{"key": "lightSweep", "params": {"beat": 1}}]}
+    {
+      "id": "mark",
+      "type": "morph-logo",
+      "beats": 6,
+      "props": {
+        "shapes": [
+          "circle",
+          "star",
+          "hex",
+          "squircle"
+        ],
+        "brand": "HALCYON",
+        "tagline": "calm, in motion"
+      },
+      "overlays": [
+        "bloom:0.8"
+      ]
+    },
+    {
+      "id": "liquid",
+      "type": "liquid-hero",
+      "beats": 6,
+      "props": {
+        "text": "FEEL THE FLOW",
+        "preset": "blurIn"
+      },
+      "transitionIn": {
+        "type": "liquidWipe",
+        "durationFrames": 22
+      }
+    },
+    {
+      "id": "finale",
+      "type": "particles-finale",
+      "beats": 4,
+      "props": {
+        "text": "HELLO WORLD",
+        "bursts": [
+          0.5,
+          2,
+          3
+        ]
+      },
+      "transitionIn": {
+        "type": "shapeMask",
+        "durationFrames": 20
+      },
+      "overlays": [
+        {
+          "key": "lightSweep",
+          "params": {
+            "beat": 1
+          }
+        }
+      ]
+    }
   ],
-  "endCard": {"brand": "HALCYON", "cta": "Meet the new mark", "url": "halcyon.example", "beats": 4, "transitionIn": {"type": "fade", "durationFrames": 10}}
+  "endCard": {
+    "brand": "HALCYON",
+    "cta": "Meet the new mark",
+    "url": "halcyon.example",
+    "beats": 4,
+    "transitionIn": {
+      "type": "fade",
+      "durationFrames": 10
+    }
+  }
 }
 ```
 

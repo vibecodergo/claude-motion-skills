@@ -7,6 +7,7 @@ import {readFileSync, readdirSync} from 'fs';
 import {join} from 'path';
 import {validateSpec} from './spec';
 import {beatFrame, buildTimeline, energyRates, sceneBeatAt} from './timeline';
+import {PALETTES, auditPalette} from './palettes';
 
 const dir = join(process.cwd(), 'src/film/examples');
 // stand-in for the registry's transition defaults (katana kinds have their own tiny durations + asymmetric cut position)
@@ -16,6 +17,13 @@ let failures = 0;
 const ok = (cond: boolean, msg: string) => {
   if (!cond) { failures++; console.log(`  FAIL ${msg}`); }
 };
+
+// every library palette must be fully distinguishable: 0 errors and 0 warnings (palettes.ts rules)
+for (const [name, pal] of Object.entries(PALETTES)) {
+  const a = auditPalette(pal);
+  ok(!a.errors.length && !a.warnings.length, `palette "${name}": ${[...a.errors, ...a.warnings].join(' | ')}`);
+}
+console.log(`palette library: ${Object.keys(PALETTES).length} palettes audited`);
 
 for (const file of readdirSync(dir).filter((f) => f.endsWith('.json'))) {
   const raw = JSON.parse(readFileSync(join(dir, file), 'utf8'));

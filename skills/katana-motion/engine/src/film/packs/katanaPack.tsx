@@ -36,10 +36,22 @@ export const katanaEnergyGenerator: EnergyGenerator = (ctx) => {
   const plan = generateEnergyPlan({preset, bpm: ctx.bpm, durationInFrames: ctx.totalFrames, fps: ctx.fps, seed: ctx.seed, phase: 0});
   const P = ENERGY_PRESETS[preset];
   const live = (f: number) => f < ctx.endCardStart && f >= 0;
+  // Beat-lock + spacing. The plan's slots sit on a half-beat grid, so ~70% of its flashes/shakes landed OFF the beat at irregular
+  // 23–34 frame gaps — which reads as random flicker and does not pulse with the music. Snap to the beat grid and keep a minimum gap.
+  const fpb = (ctx.fps * 60) / ctx.bpm;
+  const snap = (f: number) => Math.round(Math.round(f / fpb) * fpb);
+  const spaced = (arr: number[], gap: number) => {
+    const out: number[] = [];
+    for (const f of Array.from(new Set(arr.map(snap))).sort((a, b) => a - b)) if (!out.length || f - out[out.length - 1] >= gap) out.push(f);
+    return out;
+  };
+  const flashFrames = spaced(plan.flashes.filter((f) => live(f) && f > 0), Math.round(2 * fpb) - 1);
+  const shakeFrames = spaced(plan.shakes.filter(live), Math.round(fpb) - 1);
+  const punchFrames = spaced(plan.punches.filter(live), Math.round(fpb) - 1);
   return {
-    flashes: plan.flashes.filter((f) => live(f) && f > 0).map((frame, i) => ({frame, kind: i % 2 ? ('accent' as const) : ('white' as const), duration: 2})),
-    shakes: plan.shakes.filter(live).map((frame) => ({frame, amp: P.shakeAmp[0], decay: 8})),
-    punches: plan.punches.filter(live).map((frame) => ({frame, scale: 1 + P.punchAmt, decay: 7})),
+    flashes: flashFrames.filter((f) => f > 0).map((frame, i) => ({frame, kind: i % 2 ? ('accent' as const) : ('white' as const), duration: 2})),
+    shakes: shakeFrames.map((frame) => ({frame, amp: P.shakeAmp[0], decay: 8})),
+    punches: punchFrames.map((frame) => ({frame, scale: 1 + P.punchAmt, decay: 7})),
     glitches: plan.glitches.filter(live).map((frame) => ({frame, amount: 0.9, duration: 4})),
     stickerBursts: plan.stickerBursts.map((b) => b.filter(live)).filter((b) => b.length),
     cuts: plan.cuts.filter(live),
@@ -157,7 +169,11 @@ export const registerKatana = (): void => {
     ['inkWipe', inkWipe, 'inkWipe'], ['whip', whip, 'whip'], ['zoomThrough', zoomThrough, 'zoomThrough'],
   ];
   kinds.forEach(([key, make, kind]) =>
-    registerTransition(key, (o) => make({color: key === 'dip' ? '#000000' : undefined, ...o.props} as TOpts), {
+    registerTransition(key, (o) => {
+      // identity.flash !== 'full': white-out transitions become a quick dip to black (a cut that never flashes white)
+      const calm = o.flash && o.flash !== 'full' && (key === 'flashlight' || key === 'white');
+      return (calm ? dip : make)({color: key === 'dip' || calm ? '#000000' : undefined, ...o.props} as TOpts);
+    }, {
       linear: true,
       // katana durations are a few frames: min 3f so the effect reads without holding a washed-out frame
       defaultFrames: (fps) => Math.max(3, transitionFrames(kind, fps).total),

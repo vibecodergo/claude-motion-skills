@@ -4,6 +4,7 @@
  * Pure (zod only) so it can run in node (validation, selfcheck) as well as in the browser.
  */
 import {z} from 'zod';
+import {PALETTES, auditPalette, paletteNames, resolvePaletteInput} from './palettes';
 
 export const FORMATS = ['9:16', '4:5', '1:1', '16:9'] as const;
 export type FormatKey = (typeof FORMATS)[number];
@@ -86,17 +87,30 @@ export const sceneSchema = z.object({
 });
 export type SceneSpec = z.infer<typeof sceneSchema>;
 
-export const paletteSchema = z.object({
+const paletteObject = z.object({
   bg: hex.default('#F4F1EA'),
   ink: hex.default('#111111'),
-  accent: hex.default('#C6FF00'),
+  // defaults = the verified library palette "swiss-signal" (lime #C6FF00 on cream was the old default: contrast 1.1 = invisible)
+  accent: hex.default('#E8341C'),
   extra: z.array(hex).default([]),
 });
+/** A palette is either an object {bg, ink, accent, extra[]} or the NAME of a verified library palette (see palettes.ts / references/paletas.md). */
+export const paletteSchema = z.any().transform((v, ctx) => {
+  const r = resolvePaletteInput(v) as Record<string, unknown>;
+  if (r && typeof r === 'object' && '__unknownPalette' in r) {
+    ctx.addIssue({code: 'custom', message: `unknown palette "${String(r.__unknownPalette)}" — use one of: ${paletteNames().join(', ')} (or give {bg, ink, accent, extra})`});
+    return z.NEVER;
+  }
+  const parsed = paletteObject.safeParse(r);
+  if (!parsed.success) { parsed.error.issues.forEach((i) => ctx.addIssue({...i} as never)); return z.NEVER; }
+  return parsed.data;
+}) as unknown as typeof paletteObject;
 
 export const identitySchema = z.object({
   trickLine: z.string().min(8, 'trickLine is required: "The trick is <device> on <timing> so that <effect>"').default('The trick is one idea on every beat so that it sticks.'),
   motif: z.string().default(''),
-  palette: paletteSchema.default({}),
+  // palette omitted entirely → the verified "swiss-signal" palette; a PARTIAL palette keeps its own colours (no inherited extras)
+  palette: paletteSchema.default({bg: PALETTES['swiss-signal'].bg, ink: PALETTES['swiss-signal'].ink, accent: PALETTES['swiss-signal'].accent, extra: PALETTES['swiss-signal'].extra}),
   fonts: z
     .object({
       display: z.string().default('Anton'),
@@ -122,6 +136,12 @@ export const identitySchema = z.object({
     .default({}),
   /** global look preset (clean|zine|... + registered). Applies to 'lookable' scenes (footage) unless a look registers scope 'all' */
   look: z.string().default('clean'),
+  /**
+   * Full-screen flash policy.  off  = no energy flashes, no flash-type transitions (they become fades / dips), no word-invert flash.
+   *                            soft = (default) accent-tinted energy flashes at 30% peak, flash transitions softened (never white), no word-invert flash.
+   *                            full = classic Katana white/accent hits (peak 70/80%), flashlight/flashBurn transitions, 1-frame word invert.
+   */
+  flash: z.enum(['off', 'soft', 'full']).default('soft'),
 });
 export type Identity = z.infer<typeof identitySchema>;
 
@@ -243,9 +263,12 @@ export const validateSpec = (input: unknown, known: KnownKeys = {}): ValidationR
   check(known.looks, spec.identity.look, 'identity.look', 'look');
   check(known.transitions, spec.endCard.transitionIn.type, 'endCard.transitionIn', 'transition');
   if (known.fonts) (['display', 'body', 'mono'] as const).forEach((k) => { if (!known.fonts!(spec.identity.fonts[k])) warnings.push(`identity.fonts.${k}: "${spec.identity.fonts[k]}" is not a bundled font nor a known Google font`); });
-  const {bg, ink, accent} = spec.identity.palette;
-  if (contrastRatio(bg, ink) < 4.5) warnings.push(`identity.palette: ink on bg contrast is ${contrastRatio(bg, ink).toFixed(1)} (<4.5) — text will be hard to read`);
-  if (contrastRatio(accent, ink) < 2 && contrastRatio(accent, bg) < 2) warnings.push('identity.palette: accent is nearly invisible against both bg and ink');
+  const pal = auditPalette(spec.identity.palette);
+  warnings.push(...pal.warnings.map((w) => `identity.palette: ${w}`));
+  if (pal.errors.length) {
+    return {ok: false, errors: pal.errors.map((e) => `identity.palette: ${e}`).concat(`identity.palette: use a verified palette instead — closest: "${pal.nearest}" → "palette": "${pal.nearest}" (all: ${paletteNames().join(', ')}) or repair brand colours with \`node scripts/palette-tool.mjs derive <hex> ...\``), warnings};
+  }
+  if (pal.warnings.length && pal.nearest) warnings.push(`identity.palette: closest verified palette is "${pal.nearest}" (\`"palette": "${pal.nearest}"\`)`);
   const secPerBeat = 60 / spec.music.bpm;
   if (spec.meta.durationSec) {
     const total = spec.scenes.reduce((a, s) => a + (s.beats ?? (s.durationSec ? s.durationSec / secPerBeat : 0)), 0) + spec.endCard.beats;

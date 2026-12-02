@@ -3,6 +3,9 @@ name: remotion-director
 description: Dirige y produce videos de motion graphics con código usando Remotion (React). Úsalo cuando el usuario quiera un video hecho con código o con Remotion, motion graphics, tipografía cinética, lyric video, anuncios animados, explainer o lanzamiento SaaS, títulos tipo papel recortado/Bauhaus/Memphis/riso, data viz animada, loops, o una edición estilo Higgsfield Katana (flash cuts, camera shake, punch-ins, speed ramps, umbral fotocopia/zine, line boil) montada sobre clips; también para ensamblar clips generados en Higgsfield en un anuncio terminado con texto, logo y end card. Orquesta subagentes (haiku lee, sonnet programa), muestra menú de configuración, planifica con EDL cuadro a cuadro, renderiza y revisa stills. Cero IA slop. Complementa a director-motion (video generativo).
 ---
 
+> **⚠ SUPERADA por [`katana-motion`](../katana-motion/SKILL.md)** (un solo prompt → película completa, 31 escenas, paletas verificadas, anti-destellos). Esta skill se conserva como versión simple.
+> **Si la usas, renderiza SIEMPRE con `--concurrency=1`:** con 2 o más pestañas, Chromium corrompe los frames con filtros grandes (imagen troceada y repetida) y una hoja de contacto de stills no lo muestra. Comprueba el mp4 comparándolo con stills del mismo frame (ver `katana-motion/references/qa.md §3.2`).
+
 # REMOTION DIRECTOR
 
 ## A · Rol y listón de calidad

@@ -39,7 +39,7 @@ const longestWord = (words: string[]) => Math.max(1, ...words.flatMap((w) => w.s
 const maxLen = (lines: string[]) => Math.max(1, ...lines.map((l) => l.length));
 
 // ───────────────────────── hook-word-slam ─────────────────────────
-export const HookWordSlam: React.FC<{words: string[]; beatsPerWord: number; bleed: boolean}> = ({words, beatsPerWord, bleed}) => {
+export const HookWordSlam: React.FC<{words: string[]; beatsPerWord: number; bleed: boolean; blocks?: boolean}> = ({words, beatsPerWord, bleed, blocks = false}) => {
   const F = useFilm();
   const S = useScene();
   const c = S.colors;
@@ -47,7 +47,11 @@ export const HookWordSlam: React.FC<{words: string[]; beatsPerWord: number; blee
   const symSafe = F.width - 2 * Math.max(F.safe.left, F.safe.right);
   const fitW = bleed ? F.width - 2 * 0.04 * F.u : Math.min(symSafe, (F.width * 0.97) / (1.3 * 1.12 * 1.04));
   const padding = (F.width - fitW) / 2;
-  const pairs: [string, string][] = [[c.bg, c.fg], [c.accent === c.bg ? c.fg : c.accent, c.onAccent], [c.fg, c.bg]];
+  // default: the background stays on the scene colour and only the TEXT changes colour; `blocks: true` restores full-screen colour blocks
+  // (accent / ink backgrounds held for a whole beat = 0.5 s white/lime screens, which read as flicker on dark pieces)
+  const pairs: [string, string][] = blocks
+    ? [[c.bg, c.fg], [c.accent === c.bg ? c.fg : c.accent, c.onAccent], [c.fg, c.bg]]
+    : [[c.bg, c.fg], [c.bg, c.accent === c.bg ? c.fg : c.accent], [c.bg, c.fg]];
   return (
     <AbsoluteFill>
       {words.map((w, i) => {
@@ -55,7 +59,7 @@ export const HookWordSlam: React.FC<{words: string[]; beatsPerWord: number; blee
         const next = i < words.length - 1 ? S.beatAt((i + 1) * beatsPerWord) : S.frames + S.timing.tail + 60;
         return (
           <Sequence key={i} from={from} durationInFrames={Math.max(1, next - from)}>
-            <BigWordSlam words={[w]} bpm={F.bpm} colors={[pairs[i % 3]]} padding={padding} maxFontSize={F.height * 0.5} />
+            <BigWordSlam words={[w]} bpm={F.bpm} colors={[pairs[i % 3]]} padding={padding} maxFontSize={F.height * 0.5} invertFrames={blocks ? 2 : i === 0 || F.spec.identity.flash !== 'full' ? 0 : 1} />
           </Sequence>
         );
       })}

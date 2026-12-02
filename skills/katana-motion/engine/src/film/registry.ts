@@ -52,7 +52,7 @@ const shape = z.object({
 export const SCENES: Record<string, SceneDef> = {
   'hook-word-slam': {
     component: S.HookWordSlam,
-    propsSchema: z.object({words: strs(['STOP', 'SCROLLING']), beatsPerWord: num(1), bleed: z.boolean().default(false)}),
+    propsSchema: z.object({words: strs(['STOP', 'SCROLLING']), beatsPerWord: num(1), bleed: z.boolean().default(false), blocks: z.boolean().default(false)}),
     defaultDurationBeats: (p) => Math.max(1, (p.words?.length ?? 2) * (p.beatsPerWord ?? 1)),
     description: 'One giant condensed word per beat (BigWordSlam): scale 130→100 + inversion flash on every impact. The hook.',
     tags: ['type', 'hook', 'high-energy'],

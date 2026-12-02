@@ -1,7 +1,7 @@
 {
   "version": 1,
   "meta": {
-    "title": "FALL \u2014 lyric video",
+    "title": "FALL — lyric video",
     "format": "9:16",
     "fps": 30,
     "durationSec": 15,
@@ -31,10 +31,11 @@
       "vignette": 0.35,
       "chroma": 0.4
     },
-    "look": "duotone"
+    "look": "duotone",
+    "flash": "full"
   },
   "music": {
-    "comment": "TEST ASSET (synthesized click loop) \u2014 replace with licensed music before delivery",
+    "comment": "TEST ASSET (synthesized click loop) — replace with licensed music before delivery",
     "src": "film/TEST-beat-100.wav",
     "bpm": 100,
     "offsetSec": 0,

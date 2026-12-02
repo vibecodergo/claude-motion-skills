@@ -40,9 +40,10 @@ const T: Record<string, TransitionFactory> = {
   wipe: (o) => wipe({direction: dir(o)}),
   filmBurn: (o) => filmBurn({seed: o.index, ...o.props}) as never,
   linearBlur: (o) => linearBlur({intensity: 0.4, ...o.props}) as never,
-  flashBurn: (o) => flashCut(o.props.color ?? '#ffffff', o.durationFrames),
-  flashAccent: (o) => flashCut(o.palette.accent, o.durationFrames),
-  flashBurnSoft: (o) => flashBurn({color: o.props.color ?? '#ffffff'}),
+  // identity.flash !== 'full' → these become plain fades (no white/accent hit)
+  flashBurn: (o) => (o.flash && o.flash !== 'full' ? fade() : flashCut(o.props.color ?? '#ffffff', o.durationFrames)),
+  flashAccent: (o) => (o.flash && o.flash !== 'full' ? fade() : flashCut(o.palette.accent, o.durationFrames)),
+  flashBurnSoft: (o) => (o.flash && o.flash !== 'full' ? fade() : flashBurn({color: o.props.color ?? '#ffffff'})),
   whipPan: (o) => whipPan({direction: (o.props.direction as 'left' | 'right' | 'up' | 'down') ?? (o.index % 2 ? 'right' : 'left'), blur: o.props.blur ?? 90}),
   crossZoom: (o) => crossZoom({strength: 0.4, ...o.props}) as never,
   blurSlide: (o) => blurSlide({direction: dir(o), ...o.props}) as never,

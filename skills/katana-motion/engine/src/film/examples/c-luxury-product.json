@@ -1,25 +1,113 @@
 {
   "version": 1,
-  "meta": {"title": "AURELIA — luxury product", "format": "1:1", "fps": 30, "durationSec": 12, "seed": 5},
+  "meta": {
+    "title": "AURELIA — luxury product",
+    "format": "1:1",
+    "fps": 30,
+    "durationSec": 12,
+    "seed": 5
+  },
   "identity": {
     "trickLine": "The trick is a gold bevelled title that hands off to a slow turntable and a light sweep so that the product feels like a jewel.",
     "motif": "black lacquer, gold bevel, sodium-vapour grade, slow light sweeps",
-    "palette": {"bg": "#0C0A08", "ink": "#F2E9D8", "accent": "#C9A24B", "extra": ["#6B1E2B", "#2B2A33"]},
-    "fonts": {"display": "Playfair Display", "body": "Inter", "mono": "Space Mono"},
+    "palette": "amber-prestige",
+    "fonts": {
+      "display": "Playfair Display",
+      "body": "Inter",
+      "mono": "Space Mono"
+    },
     "easing": "sineInOut",
-    "texture": {"grain": 0.1, "halation": 0.3, "vignette": 0.4, "chroma": 0.15, "grade": {"contrast": 1.05, "saturate": 0.95, "brightness": 1}},
-    "look": "grade:sodium"
+    "texture": {
+      "grain": 0.1,
+      "halation": 0.3,
+      "vignette": 0.4,
+      "chroma": 0.15,
+      "grade": {
+        "contrast": 1.05,
+        "saturate": 0.95,
+        "brightness": 1
+      }
+    },
+    "look": "grade:sodium",
+    "flash": "off"
   },
-  "music": {"comment": "TEST ASSET (synthesized click loop) — replace with licensed music before delivery", "src": "film/TEST-beat-60.wav", "bpm": 60, "offsetSec": 0, "energy": "calma"},
+  "music": {
+    "comment": "TEST ASSET (synthesized click loop) — replace with licensed music before delivery",
+    "src": "film/TEST-beat-60.wav",
+    "bpm": 60,
+    "offsetSec": 0,
+    "energy": "calma"
+  },
   "scenes": [
-    {"id": "title", "type": "text3d-title", "beats": 3, "props": {"text": "AURELIA"}, "overlays": ["vignette"]},
-    {"id": "turntable", "type": "product-3d", "beats": 4, "props": {"spin": 200},
-      "transitionIn": {"type": "lightLeak", "durationFrames": 18},
-      "overlays": [{"key": "lightSweep", "params": {"beats": [1.5], "duration": 16}}],
-      "text": [{"content": "Eau de parfum — N°5", "role": "tag", "anim": "fade", "at": {"beat": 1.5}, "align": "center"}]},
-    {"id": "depth", "type": "parallax-stack", "beats": 3, "props": {"text": "FORM"},
-      "transitionIn": {"type": "fade", "durationFrames": 12},
-      "camera": {"push": 0.03}}
+    {
+      "id": "title",
+      "type": "text3d-title",
+      "beats": 3,
+      "props": {
+        "text": "AURELIA"
+      },
+      "overlays": [
+        "vignette"
+      ]
+    },
+    {
+      "id": "turntable",
+      "type": "product-3d",
+      "beats": 4,
+      "props": {
+        "spin": 200
+      },
+      "transitionIn": {
+        "type": "lightLeak",
+        "durationFrames": 18
+      },
+      "overlays": [
+        {
+          "key": "lightSweep",
+          "params": {
+            "beats": [
+              1.5
+            ],
+            "duration": 16
+          }
+        }
+      ],
+      "text": [
+        {
+          "content": "Eau de parfum — N°5",
+          "role": "tag",
+          "anim": "fade",
+          "at": {
+            "beat": 1.5
+          },
+          "align": "center"
+        }
+      ]
+    },
+    {
+      "id": "depth",
+      "type": "parallax-stack",
+      "beats": 3,
+      "props": {
+        "text": "FORM"
+      },
+      "transitionIn": {
+        "type": "fade",
+        "durationFrames": 12
+      },
+      "camera": {
+        "push": 0.03
+      }
+    }
   ],
-  "endCard": {"brand": "AURELIA", "cta": "Discover", "url": "aurelia.example", "beats": 2, "transitionIn": {"type": "fade", "durationFrames": 12}}
+  "endCard": {
+    "brand": "AURELIA",
+    "cta": "Discover",
+    "url": "aurelia.example",
+    "beats": 2,
+    "transitionIn": {
+      "type": "fade",
+      "durationFrames": 12
+    }
+  }
 }
